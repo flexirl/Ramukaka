@@ -69,6 +69,7 @@ Until the user approves the next level:
 | docs/BUSINESS_RULES.md | Rules + Pending Approval register |
 | docs/TESTING_STRATEGY.md | Test approach and business-rule test matrix |
 | docs/DEVELOPMENT_ROADMAP.md | Levels, gates and risks |
+| docs/planning/Ramu_Kaka_Voice_Ordering_Plan.pdf | Voice ordering + support team plan (source: `voice-ordering-plan.html`) |
 | CHANGELOG.md | History of documentation and rule changes |
 
 ## Git

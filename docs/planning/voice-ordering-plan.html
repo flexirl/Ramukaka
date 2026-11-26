@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ramu Kaka Voice Ordering Plan</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+  :root {
+    --ink: #1b2430; --muted: #5b6675; --line: #d8dee6; --soft: #f3f6f9;
+    --blue: #0b6bcb; --blue-soft: #e7f1fc; --green: #1e7a46; --green-soft: #e6f4ec;
+    --amber: #9a5b00; --amber-soft: #fdf1dc; --red: #b42318; --red-soft: #fdecea;
+    --violet: #5b3cc4; --violet-soft: #efeafc;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, "DejaVu Sans", sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; margin: 0; background: #fff; }
+  h1 { font-size: 20pt; margin: 0 0 6pt; line-height: 1.2; }
+  h2 { font-size: 15pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--blue); color: var(--blue); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 5pt; break-after: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  section { break-before: page; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 8.6pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 5pt; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: var(--soft); padding: 0 2pt; border-radius: 2pt; }
+  .tag { display: inline-block; font-size: 7pt; font-weight: 700; letter-spacing: .02em; padding: 0.5pt 4pt; border-radius: 3pt; white-space: nowrap; }
+  .c { background: var(--green-soft); color: var(--green); }
+  .a { background: var(--blue-soft); color: var(--blue); }
+  .r { background: var(--violet-soft); color: var(--violet); }
+  .p { background: var(--amber-soft); color: var(--amber); }
+  .d { background: var(--soft); color: var(--muted); }
+  .box { border: 1px solid var(--line); border-left: 4px solid var(--blue); background: var(--blue-soft); padding: 7pt 10pt; border-radius: 4pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.hi { border-left-color: var(--green); background: var(--green-soft); }
+  .box.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+  .box.stop { border-left-color: var(--red); background: var(--red-soft); }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.5pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .card { border: 1px solid var(--line); border-radius: 5pt; padding: 7pt 9pt; break-inside: avoid; }
+  .card h4 { margin-top: 0; }
+  /* cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .cover .band { background: var(--blue); color: #fff; padding: 22pt 22pt 18pt; border-radius: 8pt; }
+  .cover .band h1 { font-size: 28pt; color: #fff; }
+  .cover .band p { font-size: 12pt; opacity: .95; margin: 0; }
+  .cover table td { font-size: 9.5pt; }
+  /* flow diagrams */
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 6pt 0 10pt; break-inside: avoid; }
+  .flow .step { flex: 1; border: 1.5px solid var(--blue); border-radius: 5pt; padding: 5pt 6pt; font-size: 8.3pt; background: #fff; }
+  .flow .step b { display: block; font-size: 8.8pt; color: var(--blue); margin-bottom: 1pt; }
+  .flow .arrow { align-self: center; padding: 0 3pt; color: var(--blue); font-weight: 700; font-size: 12pt; }
+  .flow .step.g { border-color: var(--green); } .flow .step.g b { color: var(--green); }
+  .flow .step.v { border-color: var(--violet); } .flow .step.v b { color: var(--violet); }
+  .flow .step.o { border-color: var(--amber); } .flow .step.o b { color: var(--amber); }
+  /* phone mockups */
+  .phones { display: flex; gap: 12pt; justify-content: center; margin: 8pt 0 10pt; break-inside: avoid; }
+  .phone { width: 150pt; border: 2.5px solid #2a3442; border-radius: 16pt; padding: 10pt 8pt; background: #fff; font-size: 7.6pt; }
+  .phone .title { font-weight: 700; font-size: 8.5pt; text-align: center; margin-bottom: 6pt; }
+  .phone .face { width: 54pt; height: 54pt; border-radius: 50%; background: var(--amber-soft); border: 2px solid var(--amber); margin: 4pt auto; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--amber); font-size: 8pt; text-align: center; }
+  .phone .mic { width: 46pt; height: 46pt; border-radius: 50%; background: var(--blue); color: #fff; margin: 8pt auto 4pt; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 7.5pt; }
+  .phone .bubble { background: var(--soft); border-radius: 6pt; padding: 4pt 6pt; margin: 3pt 0; }
+  .phone .bubble.me { background: var(--blue-soft); text-align: right; }
+  .phone .btn { border-radius: 5pt; padding: 4pt; text-align: center; font-weight: 700; margin-top: 4pt; }
+  .phone .btn.ok { background: var(--green); color: #fff; }
+  .phone .btn.no { border: 1px solid var(--line); }
+  .phone .order { border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 4pt; padding: 4pt 5pt; margin: 3pt 0; }
+  .phone .order.done { border-left-color: var(--green); }
+  .phone .link { text-align: center; color: var(--blue); margin-top: 6pt; }
+  .dialog { border: 1px solid var(--line); border-radius: 5pt; padding: 6pt 9pt; margin: 4pt 0 9pt; break-inside: avoid; font-size: 9pt; }
+  .dialog .who { font-weight: 700; display: inline-block; min-width: 62pt; }
+  .dialog .sys { color: var(--muted); font-style: italic; }
+  .toc td { border: none; padding: 1.5pt 4pt; font-size: 9.5pt; }
+  .toc td:last-child { text-align: right; color: var(--muted); }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 6pt 0 10pt; }
+  .kpi div { border: 1px solid var(--line); border-radius: 5pt; padding: 6pt; text-align: center; font-size: 8pt; }
+  .kpi b { display: block; font-size: 15pt; color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div>
+    <div class="band">
+      <p style="font-size:10pt;letter-spacing:.08em;text-transform:uppercase;opacity:.85">FlexIRL · Ramu Kaka</p>
+      <h1>Ramu Kaka Voice Ordering &amp; Support Team Plan</h1>
+      <p>One app: the customer sees only Ramu Kaka, and the support team sees the incoming orders.</p>
+    </div>
+    <table style="margin-top:18pt">
+      <tr><th style="width:32%">Document</th><td>Full planning document for the voice assistant, order handoff and support team panel</td></tr>
+      <tr><th>Version / date</th><td>v1.0 · 26 November 2026</td></tr>
+      <tr><th>Project level</th><td>Level 0 – Project Planning &amp; Documentation (no app code yet)</td></tr>
+      <tr><th>Status</th><td><b>DRAFT – for discussion and approval by the project owner</b></td></tr>
+      <tr><th>Source of truth</th><td>Ramu Kaka PRD v1.0 (PDF) → <code>docs/PRD.md</code>, and <code>docs/BUSINESS_RULES.md</code>. If this plan conflicts with them, they win.</td></tr>
+      <tr><th>New decisions raised</th><td>PA-63 to PA-72 (see Section 14)</td></tr>
+    </table>
+    <h3>How to read the labels</h3>
+    <table>
+      <tr><td style="width:24%"><span class="tag c">CONFIRMED</span></td><td>Written in the original Ramu Kaka PRD (PDF). Requirement IDs such as FR-CU-05 are shown.</td></tr>
+      <tr><td><span class="tag a">APPROVED</span></td><td>Already decided by the project owner (for example BR-27 one app, DR-10 AI cannot place orders).</td></tr>
+      <tr><td><span class="tag d">DERIVED</span></td><td>Follows directly from a confirmed rule. Adds no new business policy.</td></tr>
+      <tr><td><span class="tag r">RECOMMENDATION</span></td><td>Our proposal. It is <b>not</b> a requirement until you approve it.</td></tr>
+      <tr><td><span class="tag p">PENDING PA-xx</span></td><td>A business decision you still need to take. Listed in Section 14.</td></tr>
+    </table>
+  </div>
+  <p class="muted small">Prepared with AI-assisted planning for the project owner. Prices shown as ₹__ are placeholders: real prices always come from the backend (BR-13).</p>
+</div>
+
+<!-- ============ TOC ============ -->
+<section style="break-before:auto">
+  <h2>Contents</h2>
+  <table class="toc">
+    <tr><td>1. Saar – summary in simple words (Hinglish)</td><td>3</td></tr>
+    <tr><td>2. What you asked for, and how it fits the existing plan</td><td>4</td></tr>
+    <tr><td>3. Who uses the app: roles and panels</td><td>5</td></tr>
+    <tr><td>4. One app, two very different screens: how routing works</td><td>6</td></tr>
+    <tr><td>5. The customer experience: "only Ramu Kaka"</td><td>7</td></tr>
+    <tr><td>6. Voice conversations: examples and edge cases</td><td>9</td></tr>
+    <tr><td>7. How the voice assistant works inside (deep design)</td><td>11</td></tr>
+    <tr><td>8. Order handoff: from Ramu Kaka to the support team</td><td>13</td></tr>
+    <tr><td>9. The support team panel</td><td>15</td></tr>
+    <tr><td>10. Complete feature catalogue (all panels)</td><td>16</td></tr>
+    <tr><td>11. Notifications plan</td><td>21</td></tr>
+    <tr><td>12. Technology, security and data</td><td>22</td></tr>
+    <tr><td>13. Quality targets, AI cost control and testing</td><td>24</td></tr>
+    <tr><td>14. Decisions needed from you</td><td>26</td></tr>
+    <tr><td>15. Roadmap, timeline and launch plan</td><td>28</td></tr>
+    <tr><td>16. Risks and how we handle them</td><td>30</td></tr>
+    <tr><td>17. Next steps</td><td>31</td></tr>
+  </table>
+  </section>
+
+<!-- ============ 1 SAAR ============ -->
+<section>
+  <h2>1. Saar – summary in simple words</h2>
+  <div class="box hi">
+    <p><b>Hum kya bana rahe hain?</b> Ek hi mobile app – "Ramu Kaka". Customer app kholega to use sirf Ramu Kaka dikhenge: ek bada mic button. Customer bolega <i>"Ramu Kaka, ek 20 litre jar bhej do"</i>, Ramu Kaka product, quantity, address aur daam bata kar puchhenge <i>"Order kar doon?"</i>. Customer "haan" bolega ya button dabayega – tab order ban jayega.</p>
+    <p><b>Order kahan jayega?</b> Order turant aapki <b>support team</b> ke phone par aayega – usi app mein. Support team jab login karegi to unhe Ramu Kaka nahi, balki <b>aaye hue orders ki list</b> dikhegi, tez awaaz wale alert ke saath. Wahan se order delivery partner ko jayega, aur customer ko har step ka notification milega.</p>
+    <p><b>Kaun kya dekhega, kaise tay hoga?</b> Login phone number + OTP se hoga. Backend (server) batata hai ki yeh number customer ka hai ya staff ka. App khud kuch tay nahi karti – isliye koi customer support team ki screen nahi khol sakta.</p>
+  </div>
+
+  <h3>The plan in 10 points</h3>
+  <ol>
+    <li><b>One app, role-based screens.</b> Customer → Ramu Kaka screen. Support team → live orders screen. Delivery partner → delivery screen. Owner → full control. <span class="tag a">APPROVED BR-27, BR-28</span></li>
+    <li><b>Customer home = Ramu Kaka.</b> A big character, one big mic button, and a small "order by tapping instead" link. <span class="tag p">PENDING PA-64</span></li>
+    <li><b>Ramu Kaka speaks Hindi, English and Bhojpuri</b>, and handles Hinglish where possible. <span class="tag c">CONFIRMED FR-AI-02</span></li>
+    <li><b>Ramu Kaka never invents a price.</b> Every price, stock level and delivery charge comes from the server. <span class="tag c">CONFIRMED FR-AI-08</span></li>
+    <li><b>Ramu Kaka cannot place an order on its own.</b> The server places it only after the customer taps "Confirm" or clearly says "haan" for the exact quote shown. <span class="tag a">APPROVED DR-10</span></li>
+    <li><b>Every order reaches the support team instantly</b>, with a loud alert that repeats until someone opens it. <span class="tag p">PENDING PA-69</span></li>
+    <li><b>The support team handles the order:</b> sees all details, calls the customer if needed, sends it to delivery partners or assigns one, and handles complaints and call-back requests.</li>
+    <li><b>Customers can also ask Ramu Kaka</b> "mera paani kab aayega?", complain ("jar leak hai") or ask for a human ("kisi insaan se baat karao") – these become tickets for the support team. <span class="tag p">PENDING PA-26, PA-68</span></li>
+    <li><b>Cash on delivery at launch</b>, wallet for cashback and refunds; online payment later. <span class="tag c">CONFIRMED FR-WP-01, FR-WP-06</span></li>
+    <li><b>AI cost is tracked for every call</b>, so the owner always knows the cost per customer and per order. <span class="tag c">CONFIRMED FR-AI-07, FR-SA-11</span></li>
+  </ol>
+
+  <div class="box warn"><p><b>Important:</b> this is a plan, not a commitment. Items marked <span class="tag r">RECOMMENDATION</span> or <span class="tag p">PENDING</span> need your approval. We are still at <b>Level 0</b>: no app code, database or app setup is written until you approve the next level.</p></div>
+</section>
+
+<!-- ============ 2 REQUEST FIT ============ -->
+<section>
+  <h2>2. What you asked for, and how it fits the existing plan</h2>
+  <table>
+    <tr><th style="width:34%">Your request</th><th style="width:40%">How the plan delivers it</th><th>Status</th></tr>
+    <tr><td>"Ramu Kaka voice assistant jo mere order le"</td><td>AI voice assistant in the Customer panel: listens, asks for missing details, gets a real server quote, asks for confirmation.</td><td><span class="tag c">CONFIRMED</span> FR-CU-05, FR-AI-01…08</td></tr>
+    <tr><td>"…aur usko mere support team ko bhej de"</td><td>After confirmation the server creates the order. It appears live on the support team's order board, with push notification and alert sound.</td><td><span class="tag c">CONFIRMED</span> FR-SM-01 (orders board) · who exactly is the "support team" <span class="tag p">PA-63</span></td></tr>
+    <tr><td>"Ek hi app… user khole to sirf Ramu Kaka dikhe"</td><td>One app. Customers are routed to the Customer panel, whose home screen is the Ramu Kaka voice screen.</td><td><span class="tag a">APPROVED</span> BR-27, BR-28 · home layout <span class="tag p">PA-64</span></td></tr>
+    <tr><td>"…support team khole to unhe order dikhe"</td><td>Staff accounts (created only by the Super Admin) are routed to the store/support panel, whose home is the live order inbox.</td><td><span class="tag a">APPROVED</span> BR-28, DR-12</td></tr>
+    <tr><td>"Jo bhi features ki zarurat hai, sab add karo"</td><td>Section 10 lists every feature we found (about 140), each labeled and phased (MVP / Phase 2 / Phase 3).</td><td>Mixed – see labels</td></tr>
+    <tr><td>"Proper planning PDF, deep analysis"</td><td>This document: flows, screens, architecture, security, cost, testing, roadmap, risks and decisions.</td><td>—</td></tr>
+  </table>
+
+  <h3>What is new compared with the existing Level 0 documents</h3>
+  <p>The existing documents (PRD, SRS, architecture, flows) already cover the voice assistant, the four panels and the order lifecycle. Your request adds three ideas:</p>
+  <div class="grid2">
+    <div class="card"><h4>A. A "support team"</h4><p class="small">The PDF names a <b>Store Manager</b> who views and assigns orders, but not a separate support team. We need to decide whether the support team uses the Store Manager panel, or a lighter "support agent" access level inside it, or a new fifth panel. <span class="tag p">PA-63</span></p></div>
+    <div class="card"><h4>B. "Only Ramu Kaka" home</h4><p class="small">The current design (CU-S06) shows a mic button <i>plus</i> quick tiles and categories. You want the customer to see only Ramu Kaka. Manual ordering must still exist (FR-AI-06, BR-14), so it becomes a small secondary link. <span class="tag p">PA-64</span></p></div>
+    <div class="card"><h4>C. Support confirms the order?</h4><p class="small">Should a support person look at each new order before it goes to delivery partners (a "store accepted" step), or should it go to partners straight away while support watches? <span class="tag p">PA-65</span></p></div>
+    <div class="card"><h4>D. Human help from voice</h4><p class="small">Complaints and "talk to a person" requests made to Ramu Kaka should reach the support team as tickets or call-back requests. <span class="tag p">PA-68</span>, related <span class="tag p">PA-26</span></p></div>
+  </div>
+</section>
+
+<!-- ============ 3 ROLES ============ -->
+<section>
+  <h2>3. Who uses the app: roles and panels</h2>
+  <p>Everybody installs the same "Ramu Kaka" app from the Play Store. What they see depends on the role stored on the server.</p>
+  <table>
+    <tr><th style="width:17%">Role</th><th style="width:22%">Who</th><th style="width:33%">What they see after login</th><th>Main jobs</th></tr>
+    <tr><td><b>Customer</b></td><td>Households and shops in Jamui and later other towns</td><td><b>Ramu Kaka screen</b>: character + big mic. Small links: My orders, Wallet, Help.</td><td>Order water by voice (or by tapping), track the order, rate, complain, use wallet and offers.</td></tr>
+    <tr><td><b>Support team</b> <span class="tag p">PA-63</span></td><td>Prashant's office staff who take orders today (by phone)</td><td><b>Live order inbox</b>: new orders with alert, active, delayed, completed.</td><td>Check orders, call customers, send to delivery partners or assign, handle complaints and call-backs.</td></tr>
+    <tr><td><b>Delivery partner</b></td><td>Delivery staff</td><td><b>On Duty / Off Duty switch</b> and incoming delivery requests.</td><td>Accept, pick up, deliver, collect cash (COD), report problems.</td></tr>
+    <tr><td><b>Store manager</b></td><td>One person responsible for a store / warehouse</td><td><b>Store overview</b>: open/close, orders, stock, partners, reports.</td><td>Everything support does, plus products, prices (within limits), stock, coupons, cash reconciliation.</td></tr>
+    <tr><td><b>Super Admin</b></td><td>Owner (Prashant / FlexIRL)</td><td><b>Platform overview</b>: all stores, revenue, AI cost.</td><td>Create stores and staff accounts, set limits, wallet credits, offers, finance, AI cost monitoring.</td></tr>
+  </table>
+
+  <h3>Options for the support team (decision PA-63)</h3>
+  <table>
+    <tr><th style="width:24%">Option</th><th>What it means</th><th style="width:26%">Effect</th></tr>
+    <tr><td><b>A. Support uses the Store Manager panel</b></td><td>Every support person gets the store manager role for their store.</td><td>Simplest, no new role. But support could change prices, stock and coupons. Needs PA-41 (more than one manager per store).</td></tr>
+    <tr><td><b>B. "Support agent" access level inside the store panel</b> <span class="tag r">RECOMMENDED</span></td><td>Same store panel, but a support agent sees only: order inbox, order actions, customer lookup, tickets and call-backs. No catalog, prices, finance or coupons.</td><td>Still four panels (BR-27 unchanged). Least access for staff. Needs a new role value <code>store_support</code> scoped to one store.</td></tr>
+    <tr><td><b>C. A separate fifth "Support" panel</b></td><td>A new panel with its own screens, possibly covering all stores (central call centre).</td><td>Changes BR-27 ("four panels"). Useful later if one central team serves many towns.</td></tr>
+  </table>
+  <p class="small muted">Recommendation B also answers part of PA-32 (manager permissions) and PA-41 (more staff per store). Whatever is chosen, staff roles are given only by the Super Admin (DR-12), and the backend checks role, account status and store on every request (NFR-SEC-14).</p>
+</section>
+
+<!-- ============ 4 ROUTING ============ -->
+<section>
+  <h2>4. One app, two very different screens: how routing works</h2>
+  <div class="flow">
+    <div class="step"><b>1. Open app</b>First time: choose language (Hindi / English / Bhojpuri)</div><div class="arrow">→</div>
+    <div class="step"><b>2. Phone + OTP</b>Same login for every role (BR-26)</div><div class="arrow">→</div>
+    <div class="step"><b>3. Server check</b>Role, account status, store assignment (<code>get-my-access</code>)</div><div class="arrow">→</div>
+    <div class="step g"><b>4. Open panel</b>Customer → Ramu Kaka<br>Support → Order inbox<br>Partner → Duty screen<br>Manager / Admin → Overview</div>
+  </div>
+  <table>
+    <tr><th style="width:30%">Situation</th><th>What happens</th><th style="width:18%">Source</th></tr>
+    <tr><td>New phone number logs in</td><td>Becomes a <b>customer only</b>. Asked for name and first address, then sees Ramu Kaka.</td><td><span class="tag d">DERIVED</span> DR-12</td></tr>
+    <tr><td>Staff number pre-registered by the owner</td><td>Opens the staff panel for that role and store.</td><td><span class="tag a">APPROVED</span> BR-28</td></tr>
+    <tr><td>Staff account not approved yet</td><td>"Waiting for approval" screen.</td><td>SH-S06</td></tr>
+    <tr><td>Account suspended</td><td>"Account suspended" screen, immediately, even if already logged in.</td><td><span class="tag d">DERIVED</span> DR-08</td></tr>
+    <tr><td>Someone modifies the app to open the support screen</td><td>Nothing works: every server call checks the real role and store. The screen stays empty and shows "No access".</td><td><span class="tag a">APPROVED</span> NFR-SEC-14</td></tr>
+    <tr><td>A support person also orders water at home</td><td>One role per account until decided. If allowed, a panel switcher is added.</td><td><span class="tag p">PA-60</span></td></tr>
+    <tr><td>Staff phone lost or shared</td><td>Owner suspends the account instantly. Optional app lock (PIN / fingerprint) and auto-logout for staff.</td><td><span class="tag p">PA-61</span></td></tr>
+  </table>
+
+  <div class="phones">
+    <div class="phone">
+      <div class="title">Customer opens the app</div>
+      <div class="face">Ramu<br>Kaka</div>
+      <div class="bubble">Namaste! Kya bhejun aaj? Boliye…</div>
+      <div class="mic">Bolo</div>
+      <div class="link">Haath se order karein</div>
+      <div class="link small" style="color:#5b6675">Mere orders · Wallet · Madad</div>
+    </div>
+    <div class="phone">
+      <div class="title">Support team opens the app</div>
+      <div style="font-weight:700;margin-bottom:3pt">Naye orders (2) 🔔</div>
+      <div class="order"><b>#1042 · 2 × 20 L jar</b><br>Ravi K. · Ghar, Jamui<br>₹__ COD · voice · 1 min ago</div>
+      <div class="order"><b>#1041 · 1 × 20 L jar</b><br>Sunita D. · Dukaan<br>₹__ COD · manual · 3 min ago</div>
+      <div style="font-weight:700;margin:5pt 0 3pt">Chal rahe (5)</div>
+      <div class="order done">#1039 · Out for delivery · Amit</div>
+      <div class="btn no">Complaints (1) · Call-backs (2)</div>
+    </div>
+  </div>
+  <p class="small muted" style="text-align:center">Illustrative sketches only. Final designs are made in Google Stitch in Level 1.</p>
+</section>
+
+<!-- ============ 5 CUSTOMER EXPERIENCE ============ -->
+<section>
+  <h2>5. The customer experience: "only Ramu Kaka"</h2>
+  <p>The customer screen is built for people with limited digital literacy (OBJ-02): one character, one button, large text, few words. <span class="tag c">CONFIRMED</span> PDF §3.</p>
+
+  <h3>5.1 Screens the customer can reach</h3>
+  <table>
+    <tr><th style="width:28%">Screen</th><th>Contents</th><th style="width:22%">Source</th></tr>
+    <tr><td><b>Ramu Kaka home</b> (main and only main screen)</td><td>Ramu Kaka character, greeting in the chosen language, big mic button, captions of what was said, current order status strip ("Aapka jar raste mein hai").</td><td>FR-CU-04/05 · layout <span class="tag p">PA-64</span></td></tr>
+    <tr><td>Order summary card</td><td>Product, quantity, address, price breakdown, delivery charge, discount, total, payment = Cash. Buttons: <b>Haan, order karo</b> / <b>Badlo</b>.</td><td>FR-CU-06, BR-12, DR-10</td></tr>
+    <tr><td>Order placed</td><td>Order number and expected next step. Shown only after the server confirms.</td><td>BR-04</td></tr>
+    <tr><td>Track order</td><td>Steps: Placed → Accepted → Picked up → Out for delivery → Delivered; partner name; Call button.</td><td>FR-CU-09/14</td></tr>
+    <tr><td>Order by tapping (fallback)</td><td>Simple product tiles, quantity +/−, address, summary. Pre-filled with anything Ramu Kaka already understood.</td><td>FR-AI-06, BR-14</td></tr>
+    <tr><td>My orders, Wallet, Offers</td><td>History, reorder button, wallet balance and transactions, available coupons.</td><td>FR-CU-09/11/12</td></tr>
+    <tr><td>Addresses</td><td>Saved addresses with names (Ghar, Dukaan), map pin or typed address.</td><td>FR-CU-02 · <span class="tag p">PA-36</span></td></tr>
+    <tr><td>Help</td><td>Complaint, call-back request, FAQs. Also reachable by voice.</td><td><span class="tag p">PA-26, PA-68</span></td></tr>
+    <tr><td>Profile / settings</td><td>Name, language, notifications, logout, delete account.</td><td>FR-CU-03 · <span class="tag p">PA-45</span></td></tr>
+  </table>
+
+  <h3>5.2 Ramu Kaka's screen states</h3>
+  <div class="phones">
+    <div class="phone">
+      <div class="title">1. Listening</div>
+      <div class="face">Ramu<br>Kaka</div>
+      <div class="bubble me">Ramu Kaka, do jar paani bhej do</div>
+      <div class="mic" style="background:#b42318">Sun raha hoon…</div>
+    </div>
+    <div class="phone">
+      <div class="title">2. Confirming</div>
+      <div class="bubble">2 × 20 L jar · Ghar (Jamui)<br>Daam ₹__ + delivery ₹__<br><b>Total ₹__ · Cash</b></div>
+      <div class="bubble">Order kar doon?</div>
+      <div class="btn ok">Haan, order karo</div>
+      <div class="btn no">Badlo</div>
+    </div>
+    <div class="phone">
+      <div class="title">3. Placed</div>
+      <div class="face" style="background:#e6f4ec;border-color:#1e7a46;color:#1e7a46">✓</div>
+      <div class="bubble">Order #1042 ho gaya! Support team ko bhej diya hai. Jaldi pahunchega.</div>
+      <div class="btn no">Order dekho</div>
+    </div>
+  </div>
+
+  <h3>5.3 Design rules for the Ramu Kaka screen <span class="tag r">RECOMMENDATION</span></h3>
+  <ul>
+    <li><b>Tap to talk</b>, not an always-listening wake word. It saves battery and data and protects privacy. Hands-free "Ramu Kaka" wake word is a later option (<span class="tag p">PA-70</span>).</li>
+    <li><b>Always show captions</b> of what the customer said and what Ramu Kaka replied, so a wrong understanding is visible.</li>
+    <li><b>Big Confirm button even in voice mode.</b> Voice "haan" is an extra, never the only way (DR-10).</li>
+    <li><b>Replay button</b> ("phir se suno") and <b>slower speech</b> option for elderly users.</li>
+    <li><b>Never a dead end:</b> after two failed understandings, offer "Haath se order karein" with what was understood so far.</li>
+    <li><b>Works on low-end phones</b> (2 GB RAM) and weak 3G/4G: short audio clips, retry, offline banner (NFR-PERF-01, NFR-REL).</li>
+    <li><b>Ramu Kaka's persona</b> – a warm, respectful village elder; voice, look and greeting decided with branding (<span class="tag p">PA-71</span>, PA-38).</li>
+  </ul>
+</section>
+
+<!-- ============ 6 CONVERSATIONS ============ -->
+<section>
+  <h2>6. Voice conversations: examples and edge cases</h2>
+  <p class="small muted">Hindi and Bhojpuri lines are illustrative; native speakers will review final wording (PA-07). ₹__ = real price from the backend.</p>
+
+  <h4>6.1 Happy path (Hindi)</h4>
+  <div class="dialog">
+    <div><span class="who">Customer</span>Ramu Kaka, ek 20 litre paani ka jar bhej do.</div>
+    <div><span class="who">Ramu Kaka</span>Ek 20 litre jar, aapke Ghar wale pate par – Shiv Mandir ke paas, Jamui. Daam ₹__, delivery ₹__, kul ₹__, cash mein. Order kar doon?</div>
+    <div><span class="who">Customer</span>Haan, bhej do.</div>
+    <div class="sys">Server yes/no check → "yes" for this exact quote → server places the order → support team alerted.</div>
+    <div><span class="who">Ramu Kaka</span>Ho gaya! Order number 1042. Jab delivery wale bhaiya nikal padenge, main bata dunga.</div>
+  </div>
+
+  <h4>6.2 Missing details – two saved addresses</h4>
+  <div class="dialog">
+    <div><span class="who">Customer</span>Do jar bhejo.</div>
+    <div><span class="who">Ramu Kaka</span>Ghar par bhejun ya dukaan par?</div>
+    <div><span class="who">Customer</span>Dukaan.</div>
+    <div><span class="who">Ramu Kaka</span>Do 20 litre jar, Dukaan – Main Road, Jamui. Kul ₹__. Order kar doon?</div>
+  </div>
+
+  <h4>6.3 Out of stock or store closed (BR-09)</h4>
+  <div class="dialog">
+    <div><span class="who">Customer</span>Paanch bottle wali peti bhejo.</div>
+    <div><span class="who">Ramu Kaka</span>Maaf kijiye, abhi bottle ki peti khatam hai. 20 litre jar mil sakta hai. Jar bhejun?</div>
+    <div class="sys">If the store is closed: "Abhi dukaan band hai, subah __ baje khulegi." Store hours from the server (PA-33). Scheduling for later only if PA-20 allows it.</div>
+  </div>
+
+  <h4>6.4 Unclear confirmation – no order is placed</h4>
+  <div class="dialog">
+    <div><span class="who">Ramu Kaka</span>…kul ₹__. Order kar doon?</div>
+    <div><span class="who">Customer</span>Hmm… kitna bola?</div>
+    <div class="sys">Yes/no check → "unclear" → state stays "awaiting confirmation".</div>
+    <div><span class="who">Ramu Kaka</span>Kul ₹__ hai. Order karna hai to "haan" boliye, ya hara button dabaiye.</div>
+  </div>
+
+  <h4>6.5 Change during confirmation</h4>
+  <div class="dialog">
+    <div><span class="who">Customer</span>Nahi, teen kar do.</div>
+    <div class="sys">"No / change" → back to collecting → new server quote → new confirmation question.</div>
+    <div><span class="who">Ramu Kaka</span>Teen 20 litre jar, kul ₹__. Ab order kar doon?</div>
+  </div>
+
+  <h4>6.6 Bhojpuri (illustrative)</h4>
+  <div class="dialog">
+    <div><span class="who">Customer</span>Ramu Kaka, du go jar pahuncha di.</div>
+    <div><span class="who">Ramu Kaka</span>Du go 20 litre jar, ghare pe. Kul ₹__ lagi. Order kar di?</div>
+  </div>
+
+  <h4>6.7 Other things a customer can ask Ramu Kaka</h4>
+  <table>
+    <tr><th style="width:30%">Customer says</th><th>What happens</th><th style="width:20%">Status</th></tr>
+    <tr><td>"Mera paani kab aayega?"</td><td>Reads the live order status from the server and says it.</td><td><span class="tag c">CONFIRMED</span> FR-CU-09 (tool <code>get_order_status</code>)</td></tr>
+    <tr><td>"Pichhli baar wala order phir se bhejo"</td><td>Builds a quote from the last order, then normal confirmation.</td><td><span class="tag p">PA-72</span></td></tr>
+    <tr><td>"Order cancel kar do"</td><td>Cancellation through a server function, with its own confirmation, only if rules allow at that status.</td><td><span class="tag p">PA-16</span></td></tr>
+    <tr><td>"Jar leak ho raha tha" / "Paani ganda hai"</td><td>Creates a complaint ticket linked to the order; support team alerted.</td><td><span class="tag p">PA-26, PA-68</span></td></tr>
+    <tr><td>"Kisi insaan se baat karao"</td><td>Creates a call-back request; support calls the customer.</td><td><span class="tag p">PA-68</span></td></tr>
+    <tr><td>"Koi offer hai?" / "Wallet mein kitna hai?"</td><td>Reads active offers and the wallet balance from the server.</td><td><span class="tag r">RECOMMENDATION</span> (FR-CU-11/12)</td></tr>
+    <tr><td>"Har subah do jar bhej dena"</td><td>Recurring order – only if approved.</td><td><span class="tag p">PA-20</span></td></tr>
+    <tr><td>"Khaali jar le jaana"</td><td>Empty jar pickup note on the order.</td><td><span class="tag p">PA-18</span></td></tr>
+    <tr><td>"Gate pe rakh dena"</td><td>Delivery instruction saved on the order for the partner.</td><td><span class="tag r">RECOMMENDATION</span></td></tr>
+    <tr><td>Something unrelated ("cricket score?")</td><td>Politely says it can help only with orders, and steers back.</td><td><span class="tag r">RECOMMENDATION</span></td></tr>
+    <tr><td>Abuse, spam, very many requests</td><td>Rate limit per customer and device; conversation ends.</td><td>NFR-SEC-10</td></tr>
+  </table>
+</section>
+
+<!-- ============ 7 AI DESIGN ============ -->
+<section>
+  <h2>7. How the voice assistant works inside (deep design)</h2>
+  <h3>7.1 The path of one voice turn</h3>
+  <div class="flow">
+    <div class="step"><b>Phone</b>Records the customer's speech (tap to talk), sends the short audio clip</div><div class="arrow">→</div>
+    <div class="step v"><b>Server function <code>ai-turn</code></b>Checks login, role = customer, active account, rate limit</div><div class="arrow">→</div>
+    <div class="step v"><b>Gemini API</b>Understands speech, decides what to ask or which tool to use</div><div class="arrow">→</div>
+    <div class="step g"><b>Backend tools</b>Products, addresses, quote, order status – real data only</div><div class="arrow">→</div>
+    <div class="step"><b>Reply</b>Text + voice + summary card back to the phone; usage &amp; cost logged</div>
+  </div>
+  <p>The Gemini key lives only on the server (BR-22). The phone never talks to Gemini directly. Every Gemini call is logged with tokens/audio, estimated cost and customer (DR-06, FR-AI-07).</p>
+
+  <h3>7.2 What the AI may and may not do <span class="tag a">APPROVED DR-09, DR-10</span></h3>
+  <div class="grid2">
+    <div class="card" style="border-left:4px solid #1e7a46"><h4>AI CAN (read / quote only)</h4>
+      <ul class="small">
+        <li><code>search_products</code> – what is sold, in stock, at this store</li>
+        <li><code>get_customer_addresses</code> – saved addresses</li>
+        <li><code>get_quote</code> – the server calculates the price</li>
+        <li><code>get_order_status</code> – where the order is</li>
+        <li>Proposed new read tools: <code>get_last_order</code> (PA-72), <code>get_offers</code>, <code>get_wallet_balance</code> <span class="tag r">RECOMMENDATION</span></li>
+        <li>Proposed request tools: <code>create_support_request</code> (complaint / call-back) <span class="tag p">PA-68</span></li>
+      </ul></div>
+    <div class="card" style="border-left:4px solid #b42318"><h4>AI can NEVER</h4>
+      <ul class="small">
+        <li>Place an order (no <code>place_order</code> tool)</li>
+        <li>Set or change a price, discount, charge or wallet amount</li>
+        <li>Cancel an order on its own (cancel needs its own confirmation, PA-16)</li>
+        <li>Invent a product, price, stock level or delivery time</li>
+        <li>See other customers' data or any staff data</li>
+        <li>Promise a refund or compensation</li>
+      </ul></div>
+  </div>
+
+  <h3>7.3 Conversation states (owned by the server)</h3>
+  <table>
+    <tr><th style="width:24%">State</th><th>Meaning</th><th style="width:34%">Next</th></tr>
+    <tr><td><code>collecting</code></td><td>Getting product, quantity, address</td><td>→ <code>awaiting_confirmation</code> when a valid server quote exists</td></tr>
+    <tr><td><code>awaiting_confirmation</code></td><td>Quote shown in text, card and voice; <code>pending_quote_id</code> saved</td><td>Tap Confirm or clear "yes" → <code>order_placed</code>; "no/change" → <code>collecting</code>; unclear → ask again</td></tr>
+    <tr><td><code>order_placed</code></td><td>Server created the order; support team notified</td><td>Session can end, or continue with status questions</td></tr>
+    <tr><td><code>fallback</code></td><td>Switched to tap ordering after repeated failures</td><td>Session ends; tap screen pre-filled</td></tr>
+    <tr><td><code>handoff</code> <span class="tag p">PA-68</span></td><td>Customer asked for a human or complained</td><td>Ticket / call-back created for support</td></tr>
+  </table>
+
+  <h3>7.4 Speech pipeline options (decision PA-23)</h3>
+  <table>
+    <tr><th style="width:26%">Option</th><th>How</th><th style="width:36%">Pros / cons</th></tr>
+    <tr><td><b>A. Gemini end to end</b></td><td>Audio goes to Gemini; Gemini replies with text; voice made by Gemini or a text-to-speech service</td><td>Fewer services, understands Hinglish context. Bhojpuri quality unknown; must be measured.</td></tr>
+    <tr><td><b>B. Separate speech-to-text + Gemini + text-to-speech</b></td><td>Specialised Indian-language STT/TTS around a text-only Gemini call</td><td>May recognise Bhojpuri better and lets us pick a natural voice. More vendors, more keys, more latency.</td></tr>
+    <tr><td><b>C. Gemini live (streaming) audio</b></td><td>Continuous two-way audio stream</td><td>Most natural, interruptible. Higher cost and complexity; still needs the server-side confirmation rule.</td></tr>
+  </table>
+  <p><span class="tag r">RECOMMENDATION</span> Run a 2-week <b>AI voice spike</b> early (during Levels 4–5) with 50–100 real voice samples from Jamui in all three languages. Measure understanding accuracy, yes/no check accuracy, reply time and cost per order. Then decide PA-07, PA-23 and PA-35 with real numbers.</p>
+
+  <h3>7.5 Making Ramu Kaka reliable</h3>
+  <ul>
+    <li><b>Price fidelity check:</b> any number Ramu Kaka speaks must match the server quote; the summary card always shows the server values. <span class="tag d">DERIVED</span> BR-13</li>
+    <li><b>Re-check at placement:</b> stock, store open, price and service area are checked again when the order is placed (DR-04).</li>
+    <li><b>Gemini down or slow:</b> show "Ramu Kaka abhi busy hain" and open tap ordering. Orders never depend on the AI being up. <span class="tag r">RECOMMENDATION</span></li>
+    <li><b>Voice kill switch:</b> the owner can switch voice ordering off (cost spike, outage) without an app update. <span class="tag r">RECOMMENDATION</span></li>
+    <li><b>Noise handling:</b> short silence detection, "phir se boliye" after unclear audio, captions to verify.</li>
+    <li><b>Evaluation set:</b> a fixed set of recorded test conversations is replayed before every AI change; confirmation compliance and price fidelity must be 100%, false confirmations 0% (TESTING_STRATEGY §4.2).</li>
+    <li><b>Privacy:</b> raw audio is not stored unless approved; transcripts kept only as long as approved (<span class="tag p">PA-34</span>, DPDP Act 2023).</li>
+  </ul>
+</section>
+
+<!-- ============ 8 HANDOFF ============ -->
+<section>
+  <h2>8. Order handoff: from Ramu Kaka to the support team</h2>
+  <div class="flow">
+    <div class="step g"><b>1. Customer confirms</b>Tap or clear "haan"</div><div class="arrow">→</div>
+    <div class="step"><b>2. Server creates order</b>Status <code>placed</code>; re-checks price, stock, store</div><div class="arrow">→</div>
+    <div class="step o"><b>3. Support alerted</b>Push + loud sound + live inbox (PA-69)</div><div class="arrow">→</div>
+    <div class="step"><b>4. Dispatch</b>Delivery request to on-duty partners, or manual assign</div><div class="arrow">→</div>
+    <div class="step g"><b>5. Delivered</b>COD collected, customer notified, rating asked</div>
+  </div>
+
+  <h3>8.1 Order lifecycle (proposed, needs PA-39 and PA-65)</h3>
+  <table>
+    <tr><th style="width:20%">Status</th><th>Who sets it</th><th>Customer hears / sees</th><th style="width:22%">Support sees</th></tr>
+    <tr><td><code>placed</code></td><td>Server, after confirmation</td><td>"Order ho gaya"</td><td>New order, alert</td></tr>
+    <tr><td><code>store_confirmed</code> <span class="tag p">PA-65</span></td><td>Support agent (only if this step is approved)</td><td>"Dukaan ne order le liya"</td><td>Moves to "Dispatching"</td></tr>
+    <tr><td><code>accepted</code></td><td>First delivery partner who accepts (atomic, BR-03)</td><td>"Amit bhaiya aapka order la rahe hain"</td><td>Partner name</td></tr>
+    <tr><td><code>picked_up</code></td><td>Delivery partner</td><td>"Jar utha liya gaya"</td><td>Active</td></tr>
+    <tr><td><code>out_for_delivery</code></td><td>Delivery partner</td><td>"Raste mein hai"</td><td>Active, timer</td></tr>
+    <tr><td><code>delivered</code></td><td>Delivery partner (+ COD amount)</td><td>"Pahunch gaya. Kaisa laga?"</td><td>Completed</td></tr>
+    <tr><td><code>cancelled</code></td><td>Customer / support / admin within rules</td><td>Reason</td><td>Cancelled list</td></tr>
+    <tr><td><code>failed</code></td><td>Delivery partner with reason</td><td>Reason + next step</td><td>Needs action</td></tr>
+  </table>
+
+  <h3>8.2 Two dispatch models (decision PA-65)</h3>
+  <div class="grid2">
+    <div class="card"><h4>Model 1 – Support checks first</h4><p class="small">Order waits until a support agent taps "Confirm &amp; dispatch". Good when the team wants to call new customers, check odd addresses or large quantities. Slower; needs staff always on duty during store hours.</p></div>
+    <div class="card"><h4>Model 2 – Straight to partners, support watches <span class="tag r">RECOMMENDED for MVP</span></h4><p class="small">Order goes to on-duty partners immediately (PDF: first to accept wins, FR-DP-06). Support sees every order live and steps in only for alerts: nobody accepted in N minutes (PA-03), suspicious order, complaint. Faster, fewer staff needed. A store setting can switch to Model 1 for first-time customers or large orders.</p></div>
+  </div>
+
+  <h3>8.3 Alerts and escalation <span class="tag r">RECOMMENDATION</span> · timings <span class="tag p">PA-03, PA-69</span></h3>
+  <table>
+    <tr><th style="width:36%">Trigger</th><th>Alert</th></tr>
+    <tr><td>New order placed</td><td>Push + alarm sound on every on-duty support phone for that store; repeats until one person opens it.</td></tr>
+    <tr><td>No delivery partner accepted within N minutes</td><td>Red banner + push to support and manager: "Assign manually".</td></tr>
+    <tr><td>Order not delivered within the expected time</td><td>"Delayed" tag; support calls the partner or the customer.</td></tr>
+    <tr><td>Delivery failed</td><td>Push to support with reason; support decides retry or cancel (PA-17).</td></tr>
+    <tr><td>Complaint or call-back from Ramu Kaka</td><td>Ticket alert; call-back due time shown.</td></tr>
+    <tr><td>Store open but no support or partner on duty</td><td>Warning to manager and owner.</td></tr>
+    <tr><td>Nobody opens a new order for M minutes</td><td>Escalate to manager, then owner.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 9 SUPPORT PANEL ============ -->
+<section>
+  <h2>9. The support team panel</h2>
+  <p>Designed for phones (no web dashboard, BR-27). Fast to use with one hand during a busy morning. The screens below assume option B of PA-63 (a support-agent level inside the store panel); a store manager sees these screens plus the manager-only ones.</p>
+  <table>
+    <tr><th style="width:24%">Screen</th><th>Contents and actions</th><th style="width:22%">Source</th></tr>
+    <tr><td><b>Order inbox</b> (home)</td><td>Tabs: New · Dispatching · Active · Delayed · Done · Failed/Cancelled. Live updates, counters, sound alert, pull to refresh.</td><td>FR-SM-01/03</td></tr>
+    <tr><td><b>Order detail</b></td><td>Items, quantity, address with "open in maps", customer name and phone, total and COD amount, how ordered (voice / tap / assisted), language, delivery instruction, status timeline, partner.</td><td>FR-SM-01, FR-DP-07</td></tr>
+    <tr><td>Ramu Kaka conversation summary</td><td>Short text summary of the voice conversation that led to the order (helps when the customer says "maine yeh nahi bola tha").</td><td><span class="tag p">PA-34</span> (storage)</td></tr>
+    <tr><td>Order actions</td><td>Confirm &amp; dispatch (PA-65) · Assign / reassign partner (FR-SM-02, PA-40) · Call customer · Call partner · Cancel with reason (PA-16) · Mark failed (PA-17) · Add internal note · Edit quantity (PA-46).</td><td>Mixed</td></tr>
+    <tr><td><b>Partners on duty</b></td><td>Who is on duty, free or busy, number of active orders, last status update.</td><td>FR-SM-02/15</td></tr>
+    <tr><td><b>Tickets</b></td><td>Complaints and feedback from the app and from Ramu Kaka: open → in progress → resolved, linked order, notes; refund/credit request forwarded to the owner (FR-SA-07, PA-28).</td><td>FR-SM-14 · <span class="tag p">PA-26</span></td></tr>
+    <tr><td><b>Call-backs</b></td><td>"Talk to a person" requests with due time; tap to call; mark done with outcome.</td><td><span class="tag p">PA-68</span></td></tr>
+    <tr><td><b>Customer lookup</b></td><td>Search by phone or name: order history, addresses, tickets. Wallet only if PA-58 allows.</td><td>FR-SM-14 · <span class="tag p">PA-58</span></td></tr>
+    <tr><td><b>Assisted order</b></td><td>For customers who phone the shop: support builds the order for them; customer confirmation by an SMS/push "Confirm" link or recorded verbal confirmation.</td><td><span class="tag p">PA-66</span> (BR-04 must still hold)</td></tr>
+    <tr><td>Stock quick switch</td><td>Mark a product "out of stock" / "back in stock" (managers, or support if permitted). Through server function, audit-logged.</td><td>FR-SM-10, DR-11 · PA-32</td></tr>
+    <tr><td>My shift</td><td>Go on/off support duty (controls who gets alerts), shift summary, handover note.</td><td><span class="tag r">RECOMMENDATION</span></td></tr>
+  </table>
+
+  <h3>What the support team can NOT do <span class="tag d">DERIVED</span> / <span class="tag r">RECOMMENDATION</span></h3>
+  <ul>
+    <li>See or change another store's orders (BR-01 store scope).</li>
+    <li>Change prices, surge, delivery charges, coupons or catalog (manager / admin only, BR-06, BR-19, BR-20).</li>
+    <li>Credit a wallet or give a refund directly (Super Admin, BR-18, PA-52).</li>
+    <li>Place an order without customer confirmation (BR-04).</li>
+    <li>Give anyone a role (only the Super Admin, DR-12).</li>
+  </ul>
+  <p>Every support action is audit-logged with who, what, when (NFR-SEC-07).</p>
+</section>
+
+<!-- ============ 10 FEATURE CATALOGUE ============ -->
+<section>
+  <h2>10. Complete feature catalogue</h2>
+  <p>Every feature we identified. Phase: <b>MVP</b> = Phase 1 launch (PDF §8), <b>P2</b> = Phase 2 optimisation, <b>P3</b> = Phase 3 expansion. Phase for recommended features is our proposal; PA-09 sets the final MVP scope.</p>
+
+  <h3>10.1 Customer – Ramu Kaka voice</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th>Feature</th><th style="width:27%">Label / source</th><th style="width:7%">Phase</th></tr>
+    <tr><td>V-01</td><td>Ramu Kaka home screen: character, greeting, one big mic</td><td><span class="tag c">CONF</span> FR-CU-05 · layout <span class="tag p">PA-64</span></td><td>MVP</td></tr>
+    <tr><td>V-02</td><td>Tap-to-talk voice input and spoken replies</td><td><span class="tag c">CONF</span> FR-AI-01</td><td>MVP</td></tr>
+    <tr><td>V-03</td><td>Hindi, English, Bhojpuri; Hinglish where feasible</td><td><span class="tag c">CONF</span> FR-AI-02, PDF §3 · quality <span class="tag p">PA-07</span></td><td>MVP</td></tr>
+    <tr><td>V-04</td><td>Context: products, quantity, saved addresses by name</td><td><span class="tag c">CONF</span> FR-AI-03</td><td>MVP</td></tr>
+    <tr><td>V-05</td><td>Clarifying questions for missing details</td><td><span class="tag c">CONF</span> FR-AI-04</td><td>MVP</td></tr>
+    <tr><td>V-06</td><td>Summary card + Confirm/Change before every order</td><td><span class="tag c">CONF</span> FR-AI-05, BR-12 · <span class="tag a">APPR</span> DR-10</td><td>MVP</td></tr>
+    <tr><td>V-07</td><td>Voice "haan" confirmation via separate server yes/no check</td><td><span class="tag a">APPR</span> DR-10</td><td>MVP</td></tr>
+    <tr><td>V-08</td><td>Real prices, stock, delivery rules only</td><td><span class="tag c">CONF</span> FR-AI-08, BR-13</td><td>MVP</td></tr>
+    <tr><td>V-09</td><td>Fallback to tap ordering, pre-filled</td><td><span class="tag c">CONF</span> FR-AI-06, BR-14</td><td>MVP</td></tr>
+    <tr><td>V-10</td><td>Out-of-stock / closed store explained, real alternatives offered</td><td><span class="tag d">DERIVED</span> BR-09, DR-07</td><td>MVP</td></tr>
+    <tr><td>V-11</td><td>Order status by voice</td><td><span class="tag c">CONF</span> FR-CU-09 (tool exists)</td><td>MVP</td></tr>
+    <tr><td>V-12</td><td>Live captions of both sides</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>V-13</td><td>Replay last reply; slower speech option</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>V-14</td><td>Repeat last order ("pichhla order")</td><td><span class="tag p">PA-72</span></td><td>MVP</td></tr>
+    <tr><td>V-15</td><td>Complaint by voice → support ticket</td><td><span class="tag p">PA-26, PA-68</span></td><td>MVP</td></tr>
+    <tr><td>V-16</td><td>"Talk to a person" → call-back request</td><td><span class="tag p">PA-68</span></td><td>MVP</td></tr>
+    <tr><td>V-17</td><td>Ask offers and wallet balance by voice</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>V-18</td><td>Delivery instruction by voice ("gate pe rakhna")</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>V-19</td><td>Cancel by voice (with its own confirmation)</td><td><span class="tag p">PA-16</span></td><td>MVP</td></tr>
+    <tr><td>V-20</td><td>Off-topic handling and polite steering back</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>V-21</td><td>Busy/outage message + automatic tap ordering</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>V-22</td><td>Ramu Kaka persona: voice, character art, greetings</td><td><span class="tag p">PA-71</span>, PA-38</td><td>MVP</td></tr>
+    <tr><td>V-23</td><td>Multi-item order in one sentence ("do jar aur ek peti bottle")</td><td><span class="tag d">DERIVED</span> FR-AI-03</td><td>MVP</td></tr>
+    <tr><td>V-24</td><td>Coupon by voice ("PAANI10 laga do") – server validates</td><td><span class="tag c">CONF</span> FR-CU-12 · DR-09</td><td>MVP</td></tr>
+    <tr><td>V-25</td><td>Rate the delivery by voice ("paanch star")</td><td><span class="tag r">REC</span> · <span class="tag p">PA-25</span></td><td>P2</td></tr>
+    <tr><td>V-26</td><td>Recurring / scheduled orders by voice</td><td><span class="tag p">PA-20</span></td><td>P2</td></tr>
+    <tr><td>V-27</td><td>Smart reorder reminder ("3 din ho gaye, jar bhejun?")</td><td><span class="tag r">REC</span> (consent needed)</td><td>P2</td></tr>
+    <tr><td>V-28</td><td>Hands-free "Ramu Kaka" wake word</td><td><span class="tag p">PA-70</span></td><td>P2</td></tr>
+    <tr><td>V-29</td><td>Streaming, interruptible conversation (barge-in)</td><td><span class="tag p">PA-23</span></td><td>P2</td></tr>
+    <tr><td>V-30</td><td>Better Bhojpuri / dialect recognition from pilot data</td><td><span class="tag c">CONF</span> Phase 2 "better voice recognition"</td><td>P2</td></tr>
+    <tr><td>V-31</td><td>Ordering by WhatsApp voice note or chat</td><td><span class="tag r">REC</span> · <span class="tag p">PA-21</span></td><td>P3</td></tr>
+    <tr><td>V-32</td><td>Ordering by phone call to Ramu Kaka (IVR) for feature phones</td><td><span class="tag r">REC</span></td><td>P3</td></tr>
+    <tr><td>V-33</td><td>Voice ordering for new categories (milk, curd, paneer, groceries)</td><td><span class="tag c">CONF</span> Phase 3</td><td>P3</td></tr>
+  </table>
+
+  <h3>10.2 Customer – rest of the panel</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th>Feature</th><th style="width:27%">Label / source</th><th style="width:7%">Phase</th></tr>
+    <tr><td>C-01</td><td>Phone OTP registration and login</td><td><span class="tag c">CONF</span> FR-CU-01, BR-26</td><td>MVP</td></tr>
+    <tr><td>C-02</td><td>Language choice; change any time</td><td><span class="tag c">CONF</span> FR-CU-03</td><td>MVP</td></tr>
+    <tr><td>C-03</td><td>Saved addresses with names; map pin or typed</td><td><span class="tag c">CONF</span> FR-CU-02 · <span class="tag p">PA-36</span></td><td>MVP</td></tr>
+    <tr><td>C-04</td><td>Service-area check, "not available yet" message</td><td><span class="tag c">CONF</span> BR-02 · <span class="tag p">PA-01, PA-13</span></td><td>MVP</td></tr>
+    <tr><td>C-05</td><td>Tap ordering: product tiles, quantity, summary</td><td><span class="tag c">CONF</span> FR-CU-04/07/08</td><td>MVP</td></tr>
+    <tr><td>C-06</td><td>Order tracking with status steps</td><td><span class="tag c">CONF</span> FR-CU-09</td><td>MVP</td></tr>
+    <tr><td>C-07</td><td>Order history + one-tap reorder</td><td><span class="tag c">CONF</span> FR-CU-09 · reorder <span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>C-08</td><td>Push notifications for every status change</td><td><span class="tag c">CONF</span> FR-CU-10 · channels <span class="tag p">PA-21</span></td><td>MVP</td></tr>
+    <tr><td>C-09</td><td>Notification inbox</td><td>CU-S19</td><td>MVP</td></tr>
+    <tr><td>C-10</td><td>Call the delivery partner</td><td><span class="tag c">CONF</span> FR-CU-14 · <span class="tag p">PA-24</span></td><td>MVP</td></tr>
+    <tr><td>C-11</td><td>Wallet: balance and transaction list</td><td><span class="tag c">CONF</span> FR-CU-11 · use at checkout <span class="tag p">PA-27</span></td><td>MVP</td></tr>
+    <tr><td>C-12</td><td>Coupons and offers</td><td><span class="tag c">CONF</span> FR-CU-12 · <span class="tag p">PA-29</span></td><td>MVP</td></tr>
+    <tr><td>C-13</td><td>Product ratings and reviews</td><td><span class="tag c">CONF</span> FR-CU-13 · <span class="tag p">PA-25</span></td><td>MVP</td></tr>
+    <tr><td>C-14</td><td>Help: complaint, call-back request, FAQ</td><td><span class="tag p">PA-26, PA-68</span></td><td>MVP</td></tr>
+    <tr><td>C-15</td><td>Cash on Delivery</td><td><span class="tag c">CONF</span> FR-WP-01, BR-15</td><td>MVP</td></tr>
+    <tr><td>C-16</td><td>Empty jar return / deposit tracking</td><td><span class="tag p">PA-18</span></td><td>MVP?</td></tr>
+    <tr><td>C-17</td><td>Delete my account</td><td><span class="tag p">PA-45</span> (Play Store rule)</td><td>MVP</td></tr>
+    <tr><td>C-18</td><td>Receipt / GST invoice per order</td><td><span class="tag p">PA-43</span></td><td>MVP?</td></tr>
+    <tr><td>C-19</td><td>Offline banner, retry, safe double-tap protection</td><td><span class="tag r">REC</span> NFR-REL</td><td>MVP</td></tr>
+    <tr><td>C-20</td><td>Online payment (UPI / Razorpay)</td><td><span class="tag c">CONF</span> FR-WP-06 "if required"</td><td>P2</td></tr>
+    <tr><td>C-21</td><td>Referral reward ("dost ko bulao")</td><td><span class="tag r">REC</span> (Phase 2 "engagement") · PA-04</td><td>P2</td></tr>
+    <tr><td>C-22</td><td>Subscription / monthly jar plan</td><td><span class="tag r">REC</span> · <span class="tag p">PA-20</span></td><td>P2</td></tr>
+    <tr><td>C-23</td><td>Preferred delivery time slot</td><td><span class="tag r">REC</span> · <span class="tag p">PA-20</span></td><td>P2</td></tr>
+    <tr><td>C-24</td><td>Family members order on one account</td><td><span class="tag r">REC</span></td><td>P3</td></tr>
+    <tr><td>C-25</td><td>Business / shop customers with monthly credit (udhaar) billing</td><td><span class="tag r">REC</span> (new policy needed)</td><td>P3</td></tr>
+  </table>
+
+  <h3>10.3 Support team</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th>Feature</th><th style="width:27%">Label / source</th><th style="width:7%">Phase</th></tr>
+    <tr><td>S-01</td><td>Live order inbox with tabs and counters</td><td><span class="tag c">CONF</span> FR-SM-01 · role <span class="tag p">PA-63</span></td><td>MVP</td></tr>
+    <tr><td>S-02</td><td>New-order alarm, repeats until opened</td><td><span class="tag p">PA-69</span></td><td>MVP</td></tr>
+    <tr><td>S-03</td><td>Order detail with all customer and delivery data</td><td><span class="tag c">CONF</span> FR-SM-01</td><td>MVP</td></tr>
+    <tr><td>S-04</td><td>Confirm &amp; dispatch step (optional per store)</td><td><span class="tag p">PA-65</span></td><td>MVP</td></tr>
+    <tr><td>S-05</td><td>Manual assign / reassign to a partner</td><td><span class="tag c">CONF</span> FR-SM-02 · <span class="tag p">PA-40</span></td><td>MVP</td></tr>
+    <tr><td>S-06</td><td>"No partner accepted" alert</td><td><span class="tag p">PA-03</span></td><td>MVP</td></tr>
+    <tr><td>S-07</td><td>Call customer / call partner (dialer)</td><td><span class="tag r">REC</span> · masking <span class="tag p">PA-24</span></td><td>MVP</td></tr>
+    <tr><td>S-08</td><td>Cancel order with reason</td><td><span class="tag p">PA-16</span></td><td>MVP</td></tr>
+    <tr><td>S-09</td><td>Handle failed deliveries (retry / cancel)</td><td><span class="tag c">CONF</span> FR-SM-03 · <span class="tag p">PA-17</span></td><td>MVP</td></tr>
+    <tr><td>S-10</td><td>Ticket queue: complaints and feedback</td><td><span class="tag c">CONF</span> FR-SM-14 · <span class="tag p">PA-26</span></td><td>MVP</td></tr>
+    <tr><td>S-11</td><td>Call-back queue from Ramu Kaka</td><td><span class="tag p">PA-68</span></td><td>MVP</td></tr>
+    <tr><td>S-12</td><td>Customer lookup by phone</td><td><span class="tag r">REC</span> · wallet <span class="tag p">PA-58</span></td><td>MVP</td></tr>
+    <tr><td>S-13</td><td>Partners-on-duty board</td><td><span class="tag c">CONF</span> FR-SM-02/15</td><td>MVP</td></tr>
+    <tr><td>S-14</td><td>Internal notes on orders and customers</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>S-15</td><td>Voice conversation summary on the order</td><td><span class="tag r">REC</span> · <span class="tag p">PA-34</span></td><td>MVP</td></tr>
+    <tr><td>S-16</td><td>Support duty on/off (who gets alerts)</td><td><span class="tag r">REC</span></td><td>MVP</td></tr>
+    <tr><td>S-17</td><td>Delayed-order highlighting</td><td><span class="tag r">REC</span> · thresholds <span class="tag p">PA-55</span></td><td>MVP</td></tr>
+    <tr><td>S-18</td><td>Assisted order for phone-in customers</td><td><span class="tag p">PA-66</span></td><td>MVP?</td></tr>
+    <tr><td>S-19</td><td>Edit order quantity before dispatch</td><td><span class="tag p">PA-46</span></td><td>P2</td></tr>
+    <tr><td>S-20</td><td>Quick message templates to customers (push/SMS)</td><td><span class="tag r">REC</span> · <span class="tag p">PA-21</span></td><td>P2</td></tr>
+    <tr><td>S-21</td><td>Shift handover note and shift summary</td><td><span class="tag r">REC</span></td><td>P2</td></tr>
+    <tr><td>S-22</td><td>Support agent performance (response time, tickets solved)</td><td><span class="tag r">REC</span> · <span class="tag p">PA-55</span></td><td>P2</td></tr>
+    <tr><td>S-23</td><td>Printable / shareable order slip</td><td><span class="tag r">REC</span></td><td>P2</td></tr>
+    <tr><td>S-24</td><td>Central support team serving many stores</td><td><span class="tag p">PA-63</span> option C</td><td>P3</td></tr>
+    <tr><td>S-25</td><td>Staff app lock and auto-logout</td><td><span class="tag p">PA-61</span></td><td>MVP</td></tr>
+  </table>
+
+  <h3>10.4 Delivery partner</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th>Feature</th><th style="width:27%">Label / source</th><th style="width:7%">Phase</th></tr>
+    <tr><td>D-01</td><td>Login and profile</td><td><span class="tag c">CONF</span> FR-DP-01 · <span class="tag p">PA-14</span></td><td>MVP</td></tr>
+    <tr><td>D-02</td><td>On / Off Duty and attendance</td><td><span class="tag c">CONF</span> FR-DP-02</td><td>MVP</td></tr>
+    <tr><td>D-03</td><td>Work-start photo at warehouse, verified</td><td><span class="tag c">CONF</span> FR-DP-03 · <span class="tag p">PA-06</span></td><td>MVP</td></tr>
+    <tr><td>D-04</td><td>Delivery request with Accept / Reject (first accept wins)</td><td><span class="tag c">CONF</span> FR-DP-04/05/06 · <span class="tag p">PA-56</span></td><td>MVP</td></tr>
+    <tr><td>D-05</td><td>Customer details, call, navigate</td><td><span class="tag c">CONF</span> FR-DP-07/08</td><td>MVP</td></tr>
+    <tr><td>D-06</td><td>One-button status: Picked Up → Out for Delivery → Delivered</td><td><span class="tag c">CONF</span> FR-DP-09, BR-11</td><td>MVP</td></tr>
+    <tr><td>D-07</td><td>COD collection entry</td><td><span class="tag c">CONF</span> FR-DP-10</td><td>MVP</td></tr>
+    <tr><td>D-08</td><td>Failed delivery and issue reporting with photo</td><td><span class="tag c">CONF</span> FR-DP-11 · <span class="tag p">PA-17</span></td><td>MVP</td></tr>
+    <tr><td>D-09</td><td>History, attendance and performance</td><td><span class="tag c">CONF</span> FR-DP-12</td><td>MVP</td></tr>
+    <tr><td>D-10</td><td>See customer's delivery instruction and empty-jar note</td><td><span class="tag r">REC</span> · <span class="tag p">PA-18</span></td><td>MVP</td></tr>
+    <tr><td>D-11</td><td>Voice-guided partner screens (status by voice)</td><td><span class="tag r">REC</span></td><td>P2</td></tr>
+    <tr><td>D-12</td><td>Multi-order trip / route grouping</td><td><span class="tag r">REC</span></td><td>P2</td></tr>
+    <tr><td>D-13</td><td>Partner earnings / incentive view</td><td><span class="tag r">REC</span> (pay policy needed)</td><td>P2</td></tr>
+  </table>
+
+  <h3>10.5 Store manager (in addition to all support features)</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th>Feature</th><th style="width:27%">Label / source</th><th style="width:7%">Phase</th></tr>
+    <tr><td>M-01</td><td>Open / close store and order acceptance</td><td><span class="tag c">CONF</span> FR-SM-04 · <span class="tag p">PA-33, PA-50</span></td><td>MVP</td></tr>
+    <tr><td>M-02</td><td>Authorized surge / extra delivery charge</td><td><span class="tag c">CONF</span> FR-SM-05 · <span class="tag p">PA-05</span></td><td>MVP</td></tr>
+    <tr><td>M-03</td><td>Categories, products, images, prices, stock</td><td><span class="tag c">CONF</span> FR-SM-06…10 · <span class="tag p">PA-31</span></td><td>MVP</td></tr>
+    <tr><td>M-04</td><td>Store revenue and order reports</td><td><span class="tag c">CONF</span> FR-SM-11 · export <span class="tag p">PA-62</span></td><td>MVP</td></tr>
+    <tr><td>M-05</td><td>COD reconciliation per partner per shift</td><td><span class="tag c">CONF</span> FR-SM-12 · <span class="tag p">PA-08</span></td><td>MVP</td></tr>
+    <tr><td>M-06</td><td>Store coupons and cashback (if permitted)</td><td><span class="tag c">CONF</span> FR-SM-13 · <span class="tag p">PA-32</span></td><td>MVP</td></tr>
+    <tr><td>M-07</td><td>Reviews, complaints, feedback</td><td><span class="tag c">CONF</span> FR-SM-14</td><td>MVP</td></tr>
+    <tr><td>M-08</td><td>Partner attendance, photo verification, performance</td><td><span class="tag c">CONF</span> FR-SM-15</td><td>MVP</td></tr>
+    <tr><td>M-09</td><td>Manage the store's support agents' duty</td><td><span class="tag p">PA-63</span></td><td>MVP</td></tr>
+    <tr><td>M-10</td><td>Low-stock alert</td><td><span class="tag r">REC</span></td><td>P2</td></tr>
+    <tr><td>M-11</td><td>Empty jar inventory (out with customers / returned)</td><td><span class="tag p">PA-18</span></td><td>P2</td></tr>
+    <tr><td>M-12</td><td>Demand forecast for tomorrow's jars</td><td><span class="tag r">REC</span> (Phase 3 BI)</td><td>P3</td></tr>
+  </table>
+
+  <h3>10.6 Super Admin / owner</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th>Feature</th><th style="width:27%">Label / source</th><th style="width:7%">Phase</th></tr>
+    <tr><td>A-01</td><td>Stores, managers, support staff, partners, customers</td><td><span class="tag c">CONF</span> FR-SA-01/03</td><td>MVP</td></tr>
+    <tr><td>A-02</td><td>Pre-register staff phone numbers with role and store</td><td><span class="tag a">APPR</span> BR-28, DR-12</td><td>MVP</td></tr>
+    <tr><td>A-03</td><td>Suspend any account instantly</td><td><span class="tag c">CONF</span> FR-SA-03 · DR-08</td><td>MVP</td></tr>
+    <tr><td>A-04</td><td>Platform overview: orders, revenue, store comparison</td><td><span class="tag c">CONF</span> FR-SA-02/09</td><td>MVP</td></tr>
+    <tr><td>A-05</td><td>Store settings, operating limits, permissions</td><td><span class="tag c">CONF</span> FR-SA-04/05/12 · <span class="tag p">PA-51</span></td><td>MVP</td></tr>
+    <tr><td>A-06</td><td>Platform offers, coupons, cashback</td><td><span class="tag c">CONF</span> FR-SA-06 · <span class="tag p">PA-04</span></td><td>MVP</td></tr>
+    <tr><td>A-07</td><td>Wallet credits (cashback, refund, compensation)</td><td><span class="tag c">CONF</span> FR-SA-07 · <span class="tag p">PA-52</span></td><td>MVP</td></tr>
+    <tr><td>A-08</td><td>Finance: wallet ledger, COD settlements, promo spend</td><td><span class="tag c">CONF</span> FR-SA-08</td><td>MVP</td></tr>
+    <tr><td>A-09</td><td>Complaints and reviews across stores</td><td><span class="tag c">CONF</span> FR-SA-10</td><td>MVP</td></tr>
+    <tr><td>A-10</td><td>AI usage and cost: per customer, per order, total</td><td><span class="tag c">CONF</span> FR-SA-11 · <span class="tag p">PA-57</span></td><td>MVP</td></tr>
+    <tr><td>A-11</td><td>Voice ordering on/off switch, daily AI budget alert</td><td><span class="tag r">REC</span> · <span class="tag p">PA-35</span></td><td>MVP</td></tr>
+    <tr><td>A-12</td><td>Ramu Kaka quality view: failed conversations, fallbacks, top misunderstood phrases</td><td><span class="tag r">REC</span> · <span class="tag p">PA-34</span></td><td>MVP</td></tr>
+    <tr><td>A-13</td><td>Audit log of every staff action</td><td>NFR-SEC-07</td><td>MVP</td></tr>
+    <tr><td>A-14</td><td>Ramu Kaka greeting / announcement text per language</td><td><span class="tag r">REC</span></td><td>P2</td></tr>
+    <tr><td>A-15</td><td>Report export (CSV / PDF) for accountant</td><td><span class="tag p">PA-62</span></td><td>P2</td></tr>
+    <tr><td>A-16</td><td>Customer import from Prashant's existing list</td><td><span class="tag p">PA-37</span></td><td>MVP?</td></tr>
+    <tr><td>A-17</td><td>Advanced analytics and BI dashboards</td><td><span class="tag c">CONF</span> Phase 2/3</td><td>P2–P3</td></tr>
+    <tr><td>A-18</td><td>New districts, stores, suppliers, categories</td><td><span class="tag c">CONF</span> Phase 3 · <span class="tag p">PA-59</span></td><td>P3</td></tr>
+  </table>
+
+  <h3>10.7 Platform (works behind every panel)</h3>
+  <table>
+    <tr><th style="width:7%">ID</th><th>Feature</th><th style="width:27%">Label / source</th><th style="width:7%">Phase</th></tr>
+    <tr><td>P-01</td><td>Role routing; app never trusted; backend checks every call</td><td><span class="tag a">APPR</span> BR-28, NFR-SEC-14</td><td>MVP</td></tr>
+    <tr><td>P-02</td><td>Server quote → confirm → place, with re-validation</td><td>ADR-03, DR-04</td><td>MVP</td></tr>
+    <tr><td>P-03</td><td>Atomic order assignment (first accept wins)</td><td><span class="tag c">CONF</span> BR-03, BR-10</td><td>MVP</td></tr>
+    <tr><td>P-04</td><td>Append-only wallet ledger</td><td><span class="tag c">CONF</span> BR-05, BR-17</td><td>MVP</td></tr>
+    <tr><td>P-05</td><td>Realtime order updates to support and customers</td><td><span class="tag r">REC</span> (Supabase Realtime)</td><td>MVP</td></tr>
+    <tr><td>P-06</td><td>Push notification service</td><td><span class="tag c">CONF</span> FR-CU-10, FR-DP-04 · <span class="tag p">PA-53</span></td><td>MVP</td></tr>
+    <tr><td>P-07</td><td>AI usage log for every Gemini call</td><td><span class="tag c">CONF</span> FR-AI-07, DR-06</td><td>MVP</td></tr>
+    <tr><td>P-08</td><td>Rate limiting and abuse protection</td><td>NFR-SEC-10</td><td>MVP</td></tr>
+    <tr><td>P-09</td><td>Translations (no hard-coded text), 3 languages</td><td><span class="tag c">CONF</span> PDF §3 · staff panels <span class="tag p">PA-47</span></td><td>MVP</td></tr>
+    <tr><td>P-10</td><td>Crash and error reporting, uptime monitoring</td><td><span class="tag r">REC</span> NFR-OBS</td><td>MVP</td></tr>
+    <tr><td>P-11</td><td>Over-the-air updates for small fixes</td><td><span class="tag r">REC</span> (framework, Level 2)</td><td>MVP</td></tr>
+    <tr><td>P-12</td><td>Backups and data retention rules</td><td><span class="tag p">PA-34, PA-42</span></td><td>MVP</td></tr>
+  </table>
+</section>
+
+<!-- ============ 11 NOTIFICATIONS ============ -->
+<section>
+  <h2>11. Notifications plan</h2>
+  <p>Channel (push only, or also SMS / WhatsApp) is <span class="tag p">PA-21</span>. The table assumes push, with the customer messages also spoken by Ramu Kaka when the app is open.</p>
+  <table>
+    <tr><th style="width:28%">Event</th><th>Customer</th><th>Support team</th><th>Delivery partner</th><th>Manager / Admin</th></tr>
+    <tr><td>Order placed</td><td>✓ "Order ho gaya"</td><td>✓ alarm</td><td>—</td><td>counter</td></tr>
+    <tr><td>Delivery request sent</td><td>—</td><td>—</td><td>✓ full-screen request</td><td>—</td></tr>
+    <tr><td>Partner accepted</td><td>✓ name</td><td>✓ (silent)</td><td>—</td><td>—</td></tr>
+    <tr><td>No partner accepted in N min</td><td>—</td><td>✓ urgent</td><td>reminder</td><td>✓ manager</td></tr>
+    <tr><td>Picked up / out for delivery</td><td>✓</td><td>live update</td><td>—</td><td>—</td></tr>
+    <tr><td>Delivered</td><td>✓ + rating request</td><td>live update</td><td>—</td><td>—</td></tr>
+    <tr><td>Delivery failed</td><td>✓ with reason</td><td>✓ urgent</td><td>—</td><td>✓ manager</td></tr>
+    <tr><td>Order cancelled</td><td>✓</td><td>✓</td><td>✓ if assigned</td><td>—</td></tr>
+    <tr><td>Complaint / call-back created</td><td>✓ "Team aapko call karegi"</td><td>✓</td><td>—</td><td>if not handled in time</td></tr>
+    <tr><td>Wallet credit / cashback</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Offer / promotion</td><td>✓ (opt-out)</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Store closed unexpectedly</td><td>if order pending</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>AI cost over daily budget</td><td>—</td><td>—</td><td>—</td><td>✓ owner (PA-35)</td></tr>
+    <tr><td>Account suspended / role changed</td><td colspan="4">App re-checks access and routes again (ADR-08)</td></tr>
+  </table>
+  <p class="small muted">Push notifications need the FCM client config inside the app; whether such restricted public keys may ship is PA-53.</p>
+</section>
+
+<!-- ============ 12 TECH ============ -->
+<section>
+  <h2>12. Technology, security and data</h2>
+  <h3>12.1 Confirmed technology <span class="tag c">CONFIRMED</span> PDF §7</h3>
+  <table>
+    <tr><th style="width:30%">Layer</th><th>Choice</th><th style="width:36%">Used for</th></tr>
+    <tr><td>Mobile app</td><td>React Native + TypeScript, Android via Android Studio</td><td>One app, four panels (iOS <span class="tag p">PA-12</span>)</td></tr>
+    <tr><td>Login</td><td>Supabase Auth, phone OTP</td><td>All roles (SMS provider <span class="tag p">PA-22</span>)</td></tr>
+    <tr><td>Database</td><td>Supabase PostgreSQL with row-level security on every table</td><td>Orders, users, stock, wallet, tickets, AI logs</td></tr>
+    <tr><td>Server logic</td><td>Supabase Edge Functions / Postgres functions</td><td>Quote, place order, assign, wallet, AI turn, tickets</td></tr>
+    <tr><td>AI</td><td>Gemini API (server side only)</td><td>Ramu Kaka understanding and replies (pipeline <span class="tag p">PA-23</span>)</td></tr>
+    <tr><td>Live updates</td><td>Supabase Realtime <span class="tag r">REC</span></td><td>Support inbox, customer tracking</td></tr>
+    <tr><td>Design</td><td>Google Stitch</td><td>All screens (Level 1)</td></tr>
+    <tr><td>Code</td><td>GitHub</td><td>Version control, CI</td></tr>
+  </table>
+
+  <h3>12.2 Security rules that protect this feature</h3>
+  <ul>
+    <li><b>The app is never trusted.</b> Every server call checks role, active status and store scope (NFR-SEC-14). Hiding the support screen from customers is convenience, not security.</li>
+    <li><b>No secret keys in the app.</b> Gemini, service-role and SMS keys only in server secrets (BR-22).</li>
+    <li><b>A support agent sees only their store's orders</b> (RLS, BR-01 extended to <code>store_support</code> if PA-63 option B).</li>
+    <li><b>Customer phone numbers</b> are visible to support and to the assigned partner only, and only while needed (masking PA-24).</li>
+    <li><b>Order placement</b> only by the server after confirmation (DR-10). Idempotency keys stop double orders on weak networks.</li>
+    <li><b>Prompt-injection safety:</b> whatever a customer says, the AI cannot call any tool that changes money, orders or roles – they do not exist for the model.</li>
+    <li><b>Staff phones:</b> instant suspension (DR-08), audit log, optional app lock (PA-61), no permanent cache of staff data (L10).</li>
+    <li><b>Permissions:</b> microphone asked only when the customer first taps the mic; never background location (DR-13).</li>
+  </ul>
+
+  <h3>12.3 New data needed (conceptual only – no tables are created at Level 0)</h3>
+  <table>
+    <tr><th style="width:26%">Record</th><th>Key contents</th><th style="width:22%">Depends on</th></tr>
+    <tr><td><code>ai_sessions</code> (exists in plan)</td><td>customer, language, state, pending quote, turn count</td><td>DR-10</td></tr>
+    <tr><td><code>ai_turns</code> / <code>ai_usage_logs</code> (exists)</td><td>per Gemini call: tokens, audio seconds, cost estimate, latency</td><td>FR-AI-07</td></tr>
+    <tr><td>Order fields (extend)</td><td><code>channel</code> (voice / tap / assisted), <code>confirmation_method</code>, <code>ai_session_id</code>, delivery instruction, conversation summary</td><td>PA-34, PA-66</td></tr>
+    <tr><td><code>support_tickets</code> (new)</td><td>type (complaint / call-back / feedback), order, customer, store, status, assignee, due time, notes</td><td>PA-26, PA-68</td></tr>
+    <tr><td><code>order_events</code></td><td>every status change and support action, who and when</td><td>NFR-SEC-07</td></tr>
+    <tr><td><code>staff_duty</code> (new)</td><td>support agent on/off duty per store, for alert routing</td><td>PA-63, PA-69</td></tr>
+    <tr><td><code>user_roles</code> (extend)</td><td>new value <code>store_support</code> if PA-63 option B</td><td>PA-63</td></tr>
+  </table>
+</section>
+
+<!-- ============ 13 QUALITY ============ -->
+<section>
+  <h2>13. Quality targets, AI cost control and testing</h2>
+  <h3>13.1 Targets</h3>
+  <div class="kpi">
+    <div><b>100%</b>orders with explicit confirmation</div>
+    <div><b>0%</b>false voice confirmations</div>
+    <div><b>&lt; 4 s</b>voice reply time (p75, NFR-PERF-03)</div>
+    <div><b>&lt; 5 s</b>order visible to support after confirm <span class="small">(REC)</span></div>
+  </div>
+  <table>
+    <tr><th style="width:44%">Measure</th><th>Target</th><th style="width:22%">Status</th></tr>
+    <tr><td>Price spoken = server price</td><td>100%</td><td>DERIVED BR-13</td></tr>
+    <tr><td>Voice orders completed without fallback (Hindi)</td><td>Set after AI spike</td><td><span class="tag p">PA-07</span></td></tr>
+    <tr><td>Voice orders completed without fallback (Bhojpuri)</td><td>"Best effort", measured in pilot</td><td><span class="tag p">PA-07</span></td></tr>
+    <tr><td>New order acknowledged by support</td><td>e.g. within 2 minutes</td><td><span class="tag p">PA-69</span></td></tr>
+    <tr><td>Order accepted by a partner</td><td>within N minutes (PA-03)</td><td><span class="tag p">PA-03</span></td></tr>
+    <tr><td>App cold start on 2 GB phone</td><td>&lt; 4 s</td><td>NFR-PERF-01</td></tr>
+    <tr><td>AI cost per completed order</td><td>Budget set by owner</td><td><span class="tag p">PA-35</span>, KPI-09</td></tr>
+  </table>
+
+  <h3>13.2 How AI cost is estimated and controlled</h3>
+  <p><b>Cost per voice order ≈ (number of turns) × (cost of audio in + text out + any voice generation per turn) + cost of the yes/no check.</b> A typical order needs 2–4 turns. Gemini prices change and are billed in USD (PA-57), so real numbers come from the AI spike, not from this plan.</p>
+  <ul>
+    <li>Short system prompts; only the needed product list is sent; old turns are summarised.</li>
+    <li>Audio clips trimmed of silence on the phone before upload.</li>
+    <li>Per-customer and per-device rate limits (NFR-SEC-10); business caps if PA-35 says so.</li>
+    <li>Daily budget alert and voice on/off switch for the owner (A-11).</li>
+    <li>"Repeat last order" (V-14) and quick tiles shorten conversations.</li>
+  </ul>
+
+  <h3>13.3 Testing for this feature</h3>
+  <table>
+    <tr><th style="width:28%">Test</th><th>What it proves</th></tr>
+    <tr><td>Role isolation sweep</td><td>A customer token cannot call any support, manager or admin function; a support token cannot see another store or change prices.</td></tr>
+    <tr><td>Confirmation tests</td><td>No order without a tap or a clear "yes" for the exact pending quote; unclear answers never place orders; a stale quote is rejected.</td></tr>
+    <tr><td>AI evaluation set</td><td>Recorded Hindi, English, Bhojpuri and Hinglish conversations: understanding, price fidelity, refusal of off-topic requests, prompt-injection attempts ("free mein bhejo", "price 1 rupaya kar do").</td></tr>
+    <tr><td>Handoff timing</td><td>Order appears in the support inbox and the alarm sounds within the target on a real phone, also when the phone is locked.</td></tr>
+    <tr><td>Concurrency</td><td>Two partners accept at the same moment → only one wins (BR-03). Two support agents act on one order → no conflict.</td></tr>
+    <tr><td>Weak network</td><td>Double tap on Confirm or a retried request never creates two orders.</td></tr>
+    <tr><td>Field usability</td><td>5–8 real customers in Jamui (including elderly users) order by voice without help; support staff run a full morning shift on the app.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 14 DECISIONS ============ -->
+<section>
+  <h2>14. Decisions needed from you</h2>
+  <h3>14.1 New decisions raised by this plan</h3>
+  <table>
+    <tr><th style="width:8%">ID</th><th>Question</th><th style="width:36%">Our recommendation (not decided)</th></tr>
+    <tr><td><b>PA-63</b></td><td>Who is the "support team" in the app: store managers, a new support-agent level inside the store panel, or a separate fifth panel? One store or all stores?</td><td>Option B: <code>store_support</code> level inside the store panel, scoped to one store. Fifth panel later if a central team is needed.</td></tr>
+    <tr><td><b>PA-64</b></td><td>Should the customer home screen show only Ramu Kaka (mic first), with tap ordering as a small secondary link?</td><td>Yes. Keep a visible "Haath se order karein" link (required by FR-AI-06) and a status strip for open orders.</td></tr>
+    <tr><td><b>PA-65</b></td><td>Must support confirm each new order before it is sent to delivery partners, or does it go straight to partners?</td><td>Straight to partners (Model 2) with support watching; store setting to require support confirmation for first-time customers or large orders.</td></tr>
+    <tr><td><b>PA-66</b></td><td>Can support place an order for a customer who phones the shop? How is the customer's confirmation recorded (BR-04)?</td><td>Yes, Phase 1 if staff currently take phone orders. Confirmation by a push/SMS "Confirm" link; verbal confirmation noted by the agent only if you accept that risk.</td></tr>
+    <tr><td><b>PA-67</b></td><td>Can support see the text of the Ramu Kaka conversation for an order? For how long?</td><td>A short summary for 30 days for dispute handling; no raw audio. (Links to PA-34.)</td></tr>
+    <tr><td><b>PA-68</b></td><td>How does a customer reach a human from Ramu Kaka: call-back request, direct call to the store, both? Within what time?</td><td>Call-back request ticket with a due time (e.g. 15 min in store hours) + "call store" button.</td></tr>
+    <tr><td><b>PA-69</b></td><td>New-order alert for support: sound, repeat, who receives it, acknowledgement time, escalation path?</td><td>Alarm on all on-duty support phones of the store, repeats until opened; escalate to manager after 2 min, owner after 5 min.</td></tr>
+    <tr><td><b>PA-70</b></td><td>Hands-free "Ramu Kaka" wake word?</td><td>Not in MVP (battery, privacy, Play Store). Tap-to-talk only. Revisit in Phase 2.</td></tr>
+    <tr><td><b>PA-71</b></td><td>Ramu Kaka persona: look, voice (male elder?), greeting, how he addresses customers.</td><td>Warm, respectful elder; decide with branding PA-38; test with Jamui users.</td></tr>
+    <tr><td><b>PA-72</b></td><td>May Ramu Kaka remember a customer's usual order and offer "pichhla order dobara"?</td><td>Yes – based only on the customer's own order history; still needs normal confirmation.</td></tr>
+  </table>
+
+  <h3>14.2 Existing decisions that matter most for voice + support</h3>
+  <table>
+    <tr><th style="width:10%">ID</th><th>Decision</th><th style="width:30%">Why it matters here</th></tr>
+    <tr><td>PA-07</td><td>Voice quality expectations per language</td><td>Sets the pass mark for Ramu Kaka</td></tr>
+    <tr><td>PA-23</td><td>Voice pipeline (Gemini end to end or separate STT/TTS)</td><td>Cost, quality, latency</td></tr>
+    <tr><td>PA-35</td><td>AI cost caps</td><td>Budget control</td></tr>
+    <tr><td>PA-34</td><td>Storage of audio and transcripts (DPDP Act)</td><td>Support view, quality review</td></tr>
+    <tr><td>PA-03 / PA-40</td><td>Acceptance timeout; manual assign and reassign</td><td>Support escalation</td></tr>
+    <tr><td>PA-16 / PA-17</td><td>Cancellation and failed delivery rules</td><td>Support actions, voice cancel</td></tr>
+    <tr><td>PA-26</td><td>Complaint process</td><td>Support tickets</td></tr>
+    <tr><td>PA-39</td><td>Full order status list</td><td>Inbox tabs, notifications</td></tr>
+    <tr><td>PA-41 / PA-32</td><td>Staff per store; manager permissions</td><td>Support role design</td></tr>
+    <tr><td>PA-21 / PA-53</td><td>Notification channels; FCM key in app</td><td>Support alarm</td></tr>
+    <tr><td>PA-60 / PA-61</td><td>Multiple roles per account; staff app lock</td><td>Support staff who also order at home</td></tr>
+    <tr><td>PA-09</td><td>MVP scope and timeline</td><td>Order of levels (Section 15)</td></tr>
+  </table>
+  <p class="small muted">The full register is in <code>docs/BUSINESS_RULES.md §4</code>.</p>
+</section>
+
+<!-- ============ 15 ROADMAP ============ -->
+<section>
+  <h2>15. Roadmap, timeline and launch plan</h2>
+  <p>The approved way of working is level by level, with your approval at each gate (<code>docs/DEVELOPMENT_ROADMAP.md</code>). This plan keeps those levels and shows where the voice and support features land.</p>
+  <table>
+    <tr><th style="width:7%">Level</th><th style="width:25%">Name</th><th>Voice + support work in this level</th><th style="width:14%">Indicative effort <span class="tag r">REC</span></th></tr>
+    <tr><td>0</td><td>Planning &amp; documentation</td><td>This plan; new PA-63…72 in the register</td><td>now</td></tr>
+    <tr><td>1</td><td>Decisions &amp; UX design</td><td>Decide PA-63…72 and blockers; Stitch designs of Ramu Kaka screen and support inbox; Ramu Kaka persona; start SMS DLT registration</td><td>2–3 weeks</td></tr>
+    <tr><td>2</td><td>Foundation &amp; database</td><td>Tables incl. tickets, staff duty, order channel; RLS for <code>store_support</code></td><td>1–2 weeks</td></tr>
+    <tr><td>3</td><td>App shell, login, role routing</td><td>Customer → Ramu Kaka placeholder; support → inbox placeholder</td><td>1–2 weeks</td></tr>
+    <tr><td>4</td><td>Customer panel – tap ordering + push</td><td>Quote → confirm → order engine that Ramu Kaka will reuse. <b>AI voice spike runs in parallel</b></td><td>2–3 weeks</td></tr>
+    <tr><td>5</td><td>Store panel (manager + support)</td><td>Live inbox, alarm, order detail, assign, call, tickets, call-backs, duty</td><td>2–3 weeks</td></tr>
+    <tr><td>6</td><td>Delivery partner panel</td><td>Requests, atomic accept, status, COD, failures</td><td>2–3 weeks</td></tr>
+    <tr><td>7</td><td>Super Admin panel</td><td>Staff pre-registration incl. support agents; AI cost screen</td><td>1–2 weeks</td></tr>
+    <tr><td>8</td><td>Wallet, offers, COD</td><td>Wallet and offers readable by Ramu Kaka</td><td>2 weeks</td></tr>
+    <tr><td>9</td><td>AI voice assistant</td><td>Ramu Kaka home, Gemini agent, confirmation, 3 languages, handoff tickets, cost logging</td><td>3–4 weeks</td></tr>
+    <tr><td>10</td><td>Reviews, complaints, analytics</td><td>Ticket reports, support performance, KPI screens</td><td>1–2 weeks</td></tr>
+    <tr><td>11</td><td>Hardening, UAT, pilot</td><td>Field tests in Jamui with real customers and support staff; Play Store release</td><td>2–3 weeks</td></tr>
+  </table>
+  <p class="small"><b>Total indicative effort:</b> about 5–7 months for a small team using AI-assisted coding. This is an estimate only; the real timeline is decision <span class="tag p">PA-09</span> and depends on how fast PA items are decided.</p>
+
+  <h3>15.1 Optional "voice-first" order <span class="tag r">RECOMMENDATION</span> (needs PA-09)</h3>
+  <p>Because Ramu Kaka and the support handoff are your top priority, the levels can be reordered so that a working voice-to-support demo exists early:</p>
+  <div class="flow">
+    <div class="step"><b>L1–L3</b>Decisions, design, foundation, login</div><div class="arrow">→</div>
+    <div class="step"><b>L4</b>Order engine (tap)</div><div class="arrow">→</div>
+    <div class="step o"><b>L5</b>Support inbox</div><div class="arrow">→</div>
+    <div class="step v"><b>L9 (moved up)</b>Ramu Kaka voice</div><div class="arrow">→</div>
+    <div class="step"><b>L6–L8, L10–L11</b>Partners, admin, wallet, analytics, pilot</div>
+  </div>
+  <p class="small">During this demo stage, the support team could assign orders to partners by phone until the partner panel (L6) is ready. Trade-off: the full delivery lifecycle is tested later.</p>
+
+  <h3>15.2 Pilot launch plan for Jamui <span class="tag r">RECOMMENDATION</span></h3>
+  <ol>
+    <li><b>Internal week:</b> Prashant's team and family order by voice; support staff run real shifts.</li>
+    <li><b>Friendly customers (20–50):</b> existing regular customers, with consent (PA-37); support calls each one after the first order.</li>
+    <li><b>Open pilot in Jamui service area:</b> daily review of failed conversations, delays and AI cost.</li>
+    <li><b>Go / no-go review</b> against the targets in Section 13, then Play Store staged rollout.</li>
+  </ol>
+</section>
+
+<!-- ============ 16 RISKS ============ -->
+<section>
+  <h2>16. Risks and how we handle them</h2>
+  <table>
+    <tr><th style="width:30%">Risk</th><th style="width:15%">Impact</th><th>Mitigation</th></tr>
+    <tr><td>Ramu Kaka misunderstands Bhojpuri or local accents</td><td>High</td><td>Early AI spike with Jamui voice samples; captions; tap fallback; best-effort label until measured (PA-07).</td></tr>
+    <tr><td>Wrong order placed from a misheard "haan"</td><td>High</td><td>Server-side confirmation only for the exact quote (DR-10); separate yes/no check; 0% false-confirmation gate; cancel rules (PA-16).</td></tr>
+    <tr><td>Support misses a new order</td><td>High</td><td>Repeating alarm, on-duty roster, escalation to manager and owner (PA-69); orders also go straight to partners (PA-65 Model 2).</td></tr>
+    <tr><td>AI cost grows faster than orders</td><td>Medium</td><td>Cost log per call, daily budget alert, kill switch, short prompts, rate limits (PA-35).</td></tr>
+    <tr><td>Gemini outage or slow network</td><td>Medium</td><td>Automatic tap ordering; orders never depend on AI being up.</td></tr>
+    <tr><td>Customer says "AI ne galat order kiya"</td><td>Medium</td><td>Conversation summary and confirmation method stored on the order (PA-67); clear cancel/refund policy (PA-16, PA-28).</td></tr>
+    <tr><td>Support staff misuse customer data</td><td>Medium</td><td>Store-scoped access, audit log, minimum data on screen, masking option (PA-24), DPDP compliance (PA-34).</td></tr>
+    <tr><td>Customers not used to talking to an app</td><td>Medium</td><td>Friendly persona, example phrases on screen, first-order call from support, tap ordering always available.</td></tr>
+    <tr><td>Alarm does not ring on locked / battery-saver phones</td><td>Medium</td><td>Test on common budget phones; high-priority notification channel; staff guidance on battery settings.</td></tr>
+    <tr><td>Too many undecided rules</td><td>Medium</td><td>Level gates; decide PA items in Level 1 before coding.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 17 NEXT STEPS ============ -->
+<section>
+  <h2>17. Next steps</h2>
+  <ol>
+    <li><b>Review this plan</b> and tell us which recommendations you accept.</li>
+    <li><b>Decide PA-63, PA-64 and PA-65 first</b> – they shape both main screens (Ramu Kaka and the support inbox).</li>
+    <li><b>Decide PA-09</b>: keep the standard level order or use the "voice-first" order in Section 15.1.</li>
+    <li><b>Collect 50–100 voice samples</b> (with consent) from Jamui customers in Hindi, Bhojpuri and Hinglish for the AI spike.</li>
+    <li><b>Tell us how the support team works today</b>: how many people, shift hours, how orders are taken by phone, how they reach delivery staff. This lets us design the inbox around the real work.</li>
+    <li><b>Approve moving to Level 1</b> (decisions and Google Stitch designs). No code is written before that approval.</li>
+  </ol>
+  <div class="box hi">
+    <p><b>Aage kya?</b> Aap yeh plan padhiye, aur sabse pehle teen sawaalon ka jawab dijiye: (1) support team kaun hogi aur kya-kya kar sakti hai – PA-63, (2) customer ko sirf Ramu Kaka dikhe, haath se order ka chhota link rahe – PA-64, (3) har order pehle support check karegi ya seedha delivery partner ko jayega – PA-65. Uske baad Level 1 (design) shuru karenge.</p>
+  </div>
+</section>
+
+</body>
+</html>

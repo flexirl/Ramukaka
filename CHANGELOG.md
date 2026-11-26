@@ -3,6 +3,19 @@
 This file records changes to the Ramu Kaka documentation and business rules.
 Format: newest first. IDs refer to [docs/BUSINESS_RULES.md](docs/BUSINESS_RULES.md) and [docs/SRS.md](docs/SRS.md).
 
+## [0.4.0] — 2026-11-26 — Level 0: Voice ordering & support team plan
+
+Request by the project owner: plan Ramu Kaka as a voice assistant that takes the customer's order and sends it to the support team, in one app where customers see only Ramu Kaka and the support team sees incoming orders. No PDF requirement changed. No pending decision was answered.
+
+### Added
+- **docs/planning/Ramu_Kaka_Voice_Ordering_Plan.pdf** (31 pages) and its source `docs/planning/voice-ordering-plan.html`: summary in Hinglish, roles, routing, Ramu Kaka screens and example conversations, AI design (within DR-09/DR-10), order handoff and alerts, support team panel, a catalogue of about 140 labeled features across all panels, notifications matrix, security and conceptual data, quality targets and AI cost control, roadmap with an optional voice-first level order, pilot plan, risks.
+
+### New pending decisions (BUSINESS_RULES §4.5)
+- **PA-63** support team role · **PA-64** Ramu Kaka-only customer home · **PA-65** support confirmation before dispatch · **PA-66** assisted phone orders · **PA-67** conversation summary for support · **PA-68** human handoff from voice · **PA-69** new-order alert and escalation · **PA-70** wake word · **PA-71** Ramu Kaka persona · **PA-72** repeat usual order.
+
+### Not changed
+- SRS, schema, API, flows and UI documents are not yet updated for these items. They will be updated when the PA items are decided (rule 4 in CLAUDE.md).
+
 ## [0.3.0] — 2026-10-30 — Level 0: Single mobile app architecture
 
 Decision by the project owner (Priya): Ramu Kaka is **one React Native mobile app** containing all four role-based panels. There are no separate apps and no web dashboard.

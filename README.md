@@ -15,7 +15,7 @@ The first product is **water delivery** (bottles and jars), starting in **Jamui,
 | Database | Conceptual model only (no tables or migrations) |
 | Mobile app | Not initialized (one React Native app for all roles) |
 | Documentation | Audited and corrected (see [CHANGELOG](CHANGELOG.md)) |
-| Next step | Stakeholder review of `docs/` and decisions on the Pending Approval items (PA-01 to PA-62; PA-10 and PA-11 decided) |
+| Next step | Stakeholder review of `docs/` and decisions on the Pending Approval items (PA-01 to PA-72; PA-10 and PA-11 decided) |
 
 ## One App, Four Panels
 
@@ -46,6 +46,7 @@ React Native + TypeScript (one Android app) · Supabase Auth (OTP) · Supabase P
 | [UI/UX Design](docs/UI_UX_DESIGN.md) | Design principles and screen inventory |
 | [User Flows](docs/USER_FLOWS.md) | End-to-end flows for every panel |
 | [Business Rules](docs/BUSINESS_RULES.md) | Confirmed rules and the **Pending Approval register** |
+| [Voice Ordering & Support Team Plan (PDF)](docs/planning/Ramu_Kaka_Voice_Ordering_Plan.pdf) | Ramu Kaka voice ordering, order handoff to the support team, full feature catalogue |
 | [Testing Strategy](docs/TESTING_STRATEGY.md) | Test levels, business-rule matrix, AI evaluation |
 | [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) | Levels 0–11 and approval gates |
 

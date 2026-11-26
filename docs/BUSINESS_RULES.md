@@ -4,7 +4,7 @@
 |---|---|
 | Source of truth | Ramu Kaka PRD v1.0 (PDF) |
 | Status | **DRAFT – awaiting approval** |
-| Last updated | 2026-10-30 (single mobile app decision, see [CHANGELOG](../CHANGELOG.md)) |
+| Last updated | 2026-11-26 (PA-63…PA-72 added by the voice ordering plan, see [CHANGELOG](../CHANGELOG.md)) |
 
 Labels used in this document:
 - **CONFIRMED**: stated in the PDF. The source section is cited.
@@ -194,6 +194,23 @@ Labels used in this document:
 | **PA-60** | **More than one role per account:** can one phone number hold more than one role (for example, a store manager who also orders water at home)? If yes, the app needs a panel switcher. *Assumption until decided:* one role per account. | BR-28, `user_roles`, app shell |
 | **PA-61** | **Staff phone security:** should the Store Manager and Super Admin panels require an app lock (PIN or fingerprint) and/or log out automatically after a period of inactivity? | NFR-SEC-15, lost or shared phones |
 | **PA-62** | **Report export:** with no web dashboard, do Super Admin or Store Manager finance reports need to be exported as a file (for example, CSV or PDF) for accounting? | FR-SA-08, FR-SM-11/12 |
+
+### 4.5 Added by the voice ordering & support team plan (2026-11-26)
+
+Source: [docs/planning/Ramu_Kaka_Voice_Ordering_Plan.pdf](./planning/Ramu_Kaka_Voice_Ordering_Plan.pdf) (§14). Recommendations in the plan are **not** decisions.
+
+| ID | Decision needed | Affects |
+|---|---|---|
+| **PA-63** | **Support team:** who receives and handles incoming orders in the app — store managers, a new support-agent access level inside the Store panel (e.g. role `store_support`, one store), or a separate fifth panel (would change BR-27)? One store or all stores? | BR-27, BR-28, `user_roles`, RLS, FR-SM-01/02/14 |
+| **PA-64** | **Customer home screen:** should it show only Ramu Kaka (character + mic first), with manual ordering as a small secondary link (manual fallback stays required by FR-AI-06, BR-14)? | CU-S06, FR-CU-04/05 |
+| **PA-65** | **Support confirmation step:** must support confirm each new order before it goes to delivery partners (new status, e.g. `store_confirmed`), or does it go straight to partners while support monitors? | PA-39, FR-DP-06, order lifecycle |
+| **PA-66** | **Assisted orders:** can support place an order for a customer who phones the shop, and how is the customer's confirmation (BR-04) recorded? | BR-04, order channel |
+| **PA-67** | **Conversation summary for support:** can support see a text summary of the Ramu Kaka conversation behind an order, and for how long? | PA-34, support order detail |
+| **PA-68** | **Human handoff from voice:** how does a customer reach a person from Ramu Kaka (call-back request, call store, both) and within what time? | PA-26, support tickets |
+| **PA-69** | **New-order alert:** sound, repetition, who receives it, acknowledgement time and escalation path for support staff. | PA-21, PA-03, notifications |
+| **PA-70** | **Wake word:** hands-free "Ramu Kaka" listening, or tap-to-talk only? | FR-AI-01, permissions, battery/privacy |
+| **PA-71** | **Ramu Kaka persona:** look, voice, greeting and form of address. | PA-38, UI design |
+| **PA-72** | **Repeat usual order:** may Ramu Kaka offer to repeat the customer's last/usual order (from their own history, normal confirmation still required)? | FR-AI-03, AI tools |
 
 ## 5. Rule Change Process
 
